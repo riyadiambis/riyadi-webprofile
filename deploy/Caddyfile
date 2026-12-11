@@ -1,0 +1,40 @@
+# Caddy untuk container web-hosting. Salin ke /etc/caddy/Caddyfile.
+#
+# HTTPS untuk pengunjung diurus Cloudflare di ujung Tunnel, jadi di dalam
+# container Caddy cukup bicara HTTP. Ada dua pintu:
+#   :8080  pintu publik, hanya didengar cloudflared di container ini.
+#          Panel admin dan endpoint Livewire ditutup (404).
+#   :8081  pintu panel admin, hanya menerima alamat jaringan lokal dan
+#          Tailscale (mimi jadi subnet router 192.168.100.0/24).
+# Lihat docs/fitur/06-deploy.md dan bagian Deploy di README.md.
+
+{
+	auto_https off
+}
+
+(aplikasi) {
+	root * /var/www/webprofil/public
+	encode zstd gzip
+
+	# Aset hasil Vite punya hash di nama berkas, aman di-cache lama
+	header /build/* Cache-Control "public, max-age=31536000, immutable"
+
+	php_fastcgi unix//run/php/php8.4-fpm.sock
+	file_server
+}
+
+:8080 {
+	bind 127.0.0.1
+
+	@panel path /admin /admin/* /livewire* /filament/*
+	respond @panel 404
+
+	import aplikasi
+}
+
+:8081 {
+	@luar not remote_ip private_ranges 100.64.0.0/10
+	respond @luar 403
+
+	import aplikasi
+}
