@@ -13,6 +13,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        /*
+         | Di server, permintaan pengunjung datang lewat cloudflared lalu
+         | Caddy, keduanya di container yang sama. Tanpa ini Laravel mengira
+         | permintaannya HTTP biasa dan membuat tautan http:// di halaman
+         | HTTPS. Hanya 127.0.0.1 yang dipercaya. Lihat docs/keputusan.md.
+         */
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+
         $middleware->web(append: [
             SetLocale::class,
         ]);

@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup harian website pribadi (SQLite + storage)
+
+[Service]
+Type=oneshot
+ExecStart=/var/www/webprofil/deploy/backup.sh
