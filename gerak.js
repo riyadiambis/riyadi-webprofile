@@ -21,12 +21,22 @@ semua('[data-buka-menu]').forEach((t) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { atur(false); t.focus(); } });
 });
 
+// hentikan gerak hero dan penutup saat tidak terlihat
+const mata = new IntersectionObserver((d) => d.forEach((e) => e.target.classList.toggle('diam', !e.isIntersecting)));
+semua('header, footer').forEach((e) => mata.observe(e));
+
+// pose lain diambil setelah halaman selesai
+const muatPose = (d = document) => semua('img[data-src]', d).forEach((g) => { if (g.offsetParent) { g.src = g.dataset.src; g.removeAttribute('data-src'); } });
+addEventListener('load', () => setTimeout(muatPose, 1500));
+
 // ganti pose
 const kata = ['Mari bekerja sama.', 'Siap presentasi.', 'Siap membantu.'];
 semua('[data-ganti]').forEach((t) => {
   const pose = semua('.pose', t.parentElement), k = satu('[data-kata]', t);
   let i = 0;
+  t.addEventListener('pointerenter', () => muatPose());
   t.addEventListener('click', () => {
+    muatPose();
     pose[i].classList.remove('aktif');
     i = (i + 1) % pose.length;
     pose[i].classList.add('aktif');
@@ -36,11 +46,15 @@ semua('[data-ganti]').forEach((t) => {
 });
 
 // hero mengikuti kursor
+let antre = 0;
 semua('[data-gerak]').forEach((h) => h.addEventListener('pointermove', (e) => {
-  if (tenang.matches || e.pointerType === 'touch') return;
+  if (tenang.matches || e.pointerType === 'touch' || antre) return;
+  antre = requestAnimationFrame(() => {
+  antre = 0;
   const r = h.getBoundingClientRect();
   h.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
   h.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
 }));
 
 // sorot panel project

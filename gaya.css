@@ -1,7 +1,7 @@
 @font-face{font-family:'Dela Gothic One';src:url(aset/dela-gothic-one.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Plus Jakarta Sans';src:url(aset/plus-jakarta-sans.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:.22s ease-out both keluar}::view-transition-new(root){animation:.4s cubic-bezier(.2,.8,.3,1) both masuk}
+::view-transition-old(root){animation:.12s ease-out both keluar}::view-transition-new(root){animation:.25s cubic-bezier(.2,.8,.3,1) both masuk}
 @keyframes keluar{to{opacity:0}}@keyframes masuk{from{opacity:0;transform:translateY(24px)}}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#1b1943}
 body{margin:0;background:#1b1943;overflow-x:clip}
@@ -12,6 +12,7 @@ a.tb:hover{color:inherit}button{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #ffcf5c;outline-offset:4px;border-radius:12px}
 .lebar,.sempit{zoom:var(--z,1)}.sempit{display:none}
 @media (max-width:860px){.lebar{display:none}.sempit{display:block}}
+picture{display:contents}.diam *{animation-play-state:paused!important}
 .latar{object-fit:cover}#layanan-hp{scroll-margin-top:120px}
 .lebar .hero{min-height:790px}.lebar .hero .latar{object-position:100% 50%}
 .pose{opacity:0;transform:translateY(9%) rotate(-5deg)}.pose.aktif{opacity:1;transform:none}
