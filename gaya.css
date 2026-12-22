@@ -42,5 +42,8 @@ picture{display:contents}.diam *{animation-play-state:paused!important}
 .bint{animation:kelip 3.2s ease-in-out infinite}.awan2{animation:geser 9s ease-in-out infinite alternate}
 .orang img{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
 @supports (animation-timeline:view()){.pita{animation:gambar linear both;animation-timeline:view();animation-range:entry 60% cover 48%}}
-@media (prefers-reduced-motion:reduce){.gantung,.bint,.awan2,.pita,.naik,.muncul,.pesawat{animation:none!important}.kartu img{transition:none}.orang img,.gantung>a{transition:none}}
+.geserx{scrollbar-width:none}.geserx::-webkit-scrollbar{display:none}
+.hpb{transition:translate .45s cubic-bezier(.2,.8,.3,1)}.kk:hover .hpb{translate:0 -14px}.kk:hover .hpb+.hpb{transition-delay:.05s}
+.serti{transition:translate .35s cubic-bezier(.2,.8,.3,1)}.serti:hover{translate:0 -12px}
+@media (prefers-reduced-motion:reduce){.hpb,.serti{transition:none}.gantung,.bint,.awan2,.pita,.naik,.muncul,.pesawat{animation:none!important}.kartu img{transition:none}.orang img,.gantung>a{transition:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}.pose,.redup,.chip,[data-sorot],[data-buka] img{transition:none}[data-menu],[data-lightbox],[data-foto],[data-kata]{animation:none!important}}
