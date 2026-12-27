@@ -9,7 +9,7 @@
 
 @section('atas')
     <header class="kepala k-malam kepala-tulisan">
-        @include('partials.menu')
+        <a class="logo logo-hp" href="{{ route('beranda') }}" aria-label="Riyadi, ke beranda">riyadi<i>.</i></a>
         <div class="lebar kepala-isi">
             <p>{{ $post->topik }}, <time datetime="{{ $post->terbit_pada->toDateString() }}">{{ $post->tanggalTerbit() }}</time></p>
             <h1>{{ $post->judul }}</h1>

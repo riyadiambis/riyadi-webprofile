@@ -31,7 +31,7 @@
         <div class="orang">
             <img fetchpriority="high" src="{{ $profil->fotoUrls()['penuh'] ?? Vite::asset('resources/aset/h-laptop.avif') }}" alt="Rahmat Riyadi">
         </div>
-        @include('partials.menu')
+        <a class="logo logo-hp" href="{{ route('beranda') }}" aria-label="Riyadi, ke beranda">riyadi<i>.</i></a>
         <div class="lebar">
             <div class="hero-isi">
                 <p class="jabatan naik">{{ $teks['jabatan'] }}</p>

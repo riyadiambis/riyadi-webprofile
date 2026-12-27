@@ -5,27 +5,57 @@ const semua = (s, d = document) => [...d.querySelectorAll(s)];
 
 akar.classList.add('js');
 
-// Menu HP
-const tombolMenu = satu('[data-buka-menu]');
-if (tombolMenu) {
-    const daftar = document.getElementById(tombolMenu.getAttribute('aria-controls'));
-    const atur = (buka) => {
-        daftar.classList.toggle('buka', buka);
-        tombolMenu.setAttribute('aria-expanded', buka);
-        tombolMenu.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
-    };
-    const terbuka = () => daftar.classList.contains('buka');
-    tombolMenu.addEventListener('click', () => atur(!terbuka()));
-    document.addEventListener('click', (e) => { if (terbuka() && !tombolMenu.contains(e.target)) atur(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && terbuka()) { atur(false); tombolMenu.focus(); } });
-}
+// Penanda menu bergeser ke bagian yang sedang dibuka. Posisi terakhir diingat
+// supaya saat pindah halaman ia bergeser dari menu lama, bukan melompat.
+const menu = satu('[data-menu]');
+if (menu) {
+    const penanda = satu('.penanda', menu), tab = semua('[data-tab]', menu);
+    const asal = tab.find((a) => a.hasAttribute('aria-current'));
+    const ingat = (nama) => { try { sessionStorage.setItem('menu', nama ?? ''); } catch { /* penyimpanan diblokir */ } };
+    const diingat = () => { try { return sessionStorage.getItem('menu'); } catch { return null; } };
+    let kini = null, tahan = 0;
 
-// Menu cepat muncul setelah layar pertama terlewati, sembunyi lagi di bagian kontak
-const cepat = satu('[data-cepat]'), kontak = document.getElementById('kontak');
-if (cepat) {
-    const atur = () => cepat.classList.toggle('ada', scrollY > innerHeight * .7 && kontak.getBoundingClientRect().top > innerHeight * .4);
-    addEventListener('scroll', atur, { passive: true });
-    atur();
+    const letakkan = (a, gerak = true) => {
+        penanda.classList.toggle('gerak', gerak && !tenang.matches);
+        penanda.classList.toggle('siap', !!a);
+        if (a) {
+            penanda.style.setProperty('--x', `${a.offsetLeft}px`);
+            penanda.style.setProperty('--w', `${a.offsetWidth}px`);
+        }
+        tab.forEach((t) => t.classList.toggle('kini', t === a));
+        kini = a;
+    };
+
+    // Layanan (di beranda) dan Hubungi adalah bagian halaman, jadi ikut guliran.
+    const bagian = ['layanan', 'kontak'].map((id) => document.getElementById(id)).filter(Boolean);
+    const sekarang = () => {
+        const garis = innerHeight * .45;
+        const ujung = scrollY > 0 && scrollY + innerHeight >= akar.scrollHeight - 4;
+        const kena = ujung ? bagian.at(-1) : bagian.find((b) => { const r = b.getBoundingClientRect(); return r.top <= garis && r.bottom > garis; });
+        return (kena && tab.find((t) => t.dataset.tab === kena.id)) || asal;
+    };
+    const ikuti = () => { const a = sekarang(); if (Date.now() > tahan && a !== kini) { letakkan(a); ingat(a?.dataset.tab); } };
+
+    const mulai = () => {
+        const dari = tab.find((t) => t.dataset.tab === diingat()) ?? asal;
+        letakkan(dari, false);
+        void penanda.offsetWidth;
+        const ke = sekarang();
+        letakkan(ke);
+        ingat(ke?.dataset.tab);
+    };
+
+    // Saat diklik penanda langsung menuju tujuannya, tidak menyinggahi bagian yang terlewati.
+    tab.forEach((a) => a.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const pindah = a.pathname !== location.pathname;
+        if (!pindah) { tahan = Date.now() + 900; letakkan(a); ingat(a.dataset.tab); setTimeout(ikuti, 950); }
+        if (a.dataset.tab === 'beranda' && !pindah) { e.preventDefault(); scrollTo({ top: 0, behavior: tenang.matches ? 'auto' : 'smooth' }); history.replaceState(null, '', a.pathname); }
+    }));
+    addEventListener('scroll', ikuti, { passive: true });
+    addEventListener('resize', () => letakkan(kini, false));
+    addEventListener('pageshow', (e) => { if (e.persisted) mulai(); });
+    (document.fonts?.ready ?? Promise.resolve()).then(mulai);
 }
 
 // Hiasan berhenti bergerak saat tidak terlihat

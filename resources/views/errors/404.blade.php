@@ -3,7 +3,7 @@
 
 @section('atas')
     <header class="kepala k-malam">
-        @include('partials.menu')
+        <a class="logo logo-hp" href="{{ route('beranda') }}" aria-label="Riyadi, ke beranda">riyadi<i>.</i></a>
         <div class="lebar kepala-isi">
             <h1>Pulaunya tidak ada di sini</h1>
             <p>Alamatnya mungkin salah atau halamannya sudah pindah.</p>

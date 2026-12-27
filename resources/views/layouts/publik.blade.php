@@ -31,12 +31,12 @@
 </head>
 <body>
     <a class="lompat" href="#isi">Langsung ke isi</a>
+    @include('partials.menu')
     @yield('atas')
     <main id="isi" tabindex="-1">
         @yield('isi')
     </main>
     @include('partials.kaki')
-    @include('partials.menu-cepat')
     @yield('akhir')
 </body>
 </html>
