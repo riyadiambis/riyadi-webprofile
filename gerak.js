@@ -6,7 +6,7 @@ const semua = (s, d = document) => [...d.querySelectorAll(s)];
 // ukuran desain mengikuti lebar layar
 function skala() {
   const w = akar.clientWidth;
-  akar.style.setProperty('--z', w <= 860 ? w / 412 : Math.min(1.5, Math.max(0.75, w / 1440)));
+  akar.style.setProperty('--z', w <= 860 ? w / 430 : Math.min(1.2, Math.max(0.72, w / 1780)));
 }
 skala();
 addEventListener('resize', skala);
@@ -30,7 +30,7 @@ const muatPose = (d = document) => semua('img[data-src]', d).forEach((g) => { if
 addEventListener('load', () => setTimeout(muatPose, 1500));
 
 // ganti pose
-const kata = ['Mari bekerja sama.', 'Siap presentasi.', 'Siap membantu.'];
+const kata = ['Mari bekerja sama.', 'Siap jadi pemateri.', 'Siap membantu.'];
 semua('[data-ganti]').forEach((t) => {
   const pose = semua('.pose', t.parentElement), k = satu('[data-kata]', t);
   let i = 0;
@@ -112,3 +112,30 @@ if (!CSS.supports('animation-timeline: view()') && !tenang.matches) {
   const io = new IntersectionObserver((d) => d.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('naik'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   semua('.muncul').forEach((e) => io.observe(e));
 }
+
+// menu cepat muncul setelah halaman digulir
+const bar = satu('.bar');
+if (bar) { const atur = () => bar.classList.toggle('ada', scrollY > innerHeight * .7); addEventListener('scroll', atur, { passive: true }); atur(); }
+// jangkar menuju susunan yang sedang tampil (laptop atau HP)
+const keJangkar = () => { const h = location.hash; if (!h) return; const e = document.getElementById(h.slice(1)); if (e && e.offsetParent) return; const l = document.getElementById(h.endsWith('-hp') ? h.slice(1, -3) : h.slice(1) + '-hp'); if (l) l.scrollIntoView(); };
+addEventListener('hashchange', keJangkar); addEventListener('load', keJangkar);
+// salin email
+semua('[data-salin]').forEach((b) => { const awal = b.textContent; b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.salin); b.textContent = 'Alamat email tersalin'; } catch { b.textContent = b.dataset.salin; }
+  b.classList.add('ok'); setTimeout(() => { b.textContent = awal; b.classList.remove('ok'); }, 2600);
+}); });
+// buka sisa foto di HP
+semua('[data-lagi]').forEach((b) => b.addEventListener('click', () => { const d = b.previousElementSibling; d.hidden = false; b.remove(); satu('button', d).focus({ preventScroll: true }); }));
+// tandai cerita yang sedang dibaca di galeri
+semua('.bab').forEach((n) => {
+  const t = semua('a', n);
+  const lihat = new IntersectionObserver((d) => d.forEach((e) => {
+    if (!e.isIntersecting) { if (scrollY < 200) { t.forEach((a) => { a.classList.remove('kini'); a.removeAttribute('aria-current'); }); n.scrollTo({ left: 0 }); } return; }
+    t.forEach((a) => {
+      const kini = a.hash === '#' + e.target.id;
+      a.classList.toggle('kini', kini);
+      if (kini) { a.setAttribute('aria-current', 'true'); n.scrollTo({ left: a.offsetLeft - 24, behavior: tenang.matches ? 'auto' : 'smooth' }); } else a.removeAttribute('aria-current');
+    });
+  }), { rootMargin: '-30% 0px -65% 0px' });
+  t.forEach((a) => { const b = satu(a.hash); if (b) lihat.observe(b); });
+});
