@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\MembersihkanGambar;
 use App\Services\TurunanGambar;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -15,8 +16,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Post extends Model
 {
+    use MembersihkanGambar;
+
     protected $fillable = [
         'judul',
+        'topik',
         'slug',
         'ringkasan',
         'konten',
@@ -36,6 +40,21 @@ class Post extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        // Terbit tanpa tanggal berarti terbit sekarang.
+        static::saving(function (self $post): void {
+            if ($post->status === 'terbit' && blank($post->terbit_pada)) {
+                $post->terbit_pada = now();
+            }
+        });
+    }
+
+    protected function kolomGambar(): array
+    {
+        return ['cover', 'konten'];
+    }
+
     /**
      * Project yang menautkan dirinya ke tulisan ini.
      */
@@ -45,13 +64,14 @@ class Post extends Model
     }
 
     /**
-     * Hanya tulisan berstatus terbit. Draf tidak boleh bisa diakses lewat
+     * Hanya tulisan berstatus terbit yang tanggalnya sudah tiba. Draf dan
+     * tulisan terjadwal tidak boleh bisa diakses lewat
      * URL publik, jadi halaman publik (Fase 2B) wajib menyaring lewat
      * scope ini di query, bukan menyembunyikannya di tampilan saja.
      */
     public function scopeTerbit(Builder $query): Builder
     {
-        return $query->where('status', 'terbit');
+        return $query->where('status', 'terbit')->where('terbit_pada', '<=', now());
     }
 
     /**

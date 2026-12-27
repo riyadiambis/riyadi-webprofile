@@ -6,28 +6,24 @@ use App\Models\Profile;
 use Illuminate\Database\Seeder;
 
 /**
- * Satu baris profil pemilik.
- *
- * HANYA youtube yang diisi, karena hanya itu yang alamatnya sudah asli
- * (dibawa dari config/site.php yang dipensiunkan). Sisanya sengaja
- * dikosongkan, bukan diisi contoh — alamat email dan tautan sosial
- * pemilik tidak ditulis di seeder karena repositori ini publik. Pemilik
- * mengisinya sendiri lewat panel; lihat docs/keputusan.md.
- *
- * Konsekuensinya beranda hasil seed tampil tanpa tombol Email dan tanpa
- * tombol "Kirim email" di penutup sampai pemilik mengisinya. Itu memang
- * perilaku yang diinginkan: tautan kosong tidak dirender.
- *
- * Foto profil juga dikosongkan — beranda menampilkan kotak inisial
- * sampai pemilik mengunggah fotonya lewat panel.
+ * Tautan yang sudah lama tampil di web publik. Hanya mengisi yang masih
+ * kosong. Nomor WhatsApp sengaja tidak ditulis di sini karena repo ini
+ * publik, isi lewat panel.
  */
 class ProfileSeeder extends Seeder
 {
+    private const AWAL = [
+        'email' => 'rahmatriyadiambis@gmail.com',
+        'github' => 'https://github.com/riyadiambis',
+        'linkedin' => 'https://www.linkedin.com/in/riyadi-ofisharu',
+        'instagram' => 'https://instagram.com/riyadi_ofisharu',
+        'youtube' => 'https://www.youtube.com/@riyadi_ofisharuu',
+    ];
+
     public function run(): void
     {
-        Profile::updateOrCreate(
-            ['id' => 1],
-            ['youtube' => 'https://www.youtube.com/@riyadi_ofisharuu'],
-        );
+        $profil = Profile::ambil();
+
+        $profil->update(array_filter(self::AWAL, fn (string $kolom) => blank($profil->$kolom), ARRAY_FILTER_USE_KEY));
     }
 }

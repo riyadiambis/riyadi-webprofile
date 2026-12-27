@@ -2,7 +2,8 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Pages\Beranda;
+use App\Filament\AvatarSitus;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -33,16 +34,15 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            /*
-             | Dasbor bawaan Filament sengaja TIDAK didaftarkan. Halaman
-             | Beranda yang menempati path '/' panel, jadi login mendarat
-             | langsung di tempat kerja, bukan di dasbor berisi kartu
-             | bawaan Filament. Widget bawaan ikut dilepas karena
-             | dasbornya sendiri sudah tidak ada.
-             */
-            ->pages([
-                Beranda::class,
-            ])
+            // Halaman Ringkasan menempati path '/' panel, jadi dasbor bawaan
+            // Filament tidak didaftarkan.
+            ->navigationGroups(['Jualan', 'Cerita', 'Profil'])
+            ->profile(isSimple: false)
+            ->defaultAvatarProvider(AvatarSitus::class)
+            ->multiFactorAuthentication(
+                [AppAuthentication::make()->recoverable()],
+                isRequired: (bool) config('admin.wajib_dua_langkah'),
+            )
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             /*
              | Tautan kembali ke situs publik di halaman login, dipasang

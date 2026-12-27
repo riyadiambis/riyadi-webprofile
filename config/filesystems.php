@@ -54,7 +54,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Relatif, supaya gambar tetap tampil dari alamat mana pun panel dibuka.
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

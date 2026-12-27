@@ -1,5 +1,8 @@
 # PRD — Website Pribadi Rahmat Riyadi
 
+
+> **Pembaruan 28 Des 2026.** Tampilan baru, model data baru, dan ekspor statis sudah masuk kode. Untuk bagian 5.2, 6, 7, dan 9, yang berlaku adalah `docs/fitur/09-terbitkan.md`, migrasi `2026_12_28_*`, dan `docs/design-tokens.md`. PHP minimal 8.4.
+
 Versi 1.0 | September 2026
 Status: draft untuk direview pemilik produk (Rahmat Riyadi)
 

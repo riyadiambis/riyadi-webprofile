@@ -1,25 +1,52 @@
-@extends('layouts.publik')
+@php($bagian = 'project')
+@extends('layouts.publik', [ 'judul' => 'Project | Rahmat Riyadi', 'deskripsi' => 'Project buatan Rahmat Riyadi, dari riset satelit sampai game untuk murid les.', 'kanonik' => route('project')])
 
-@section('judul', 'Project')
+@section('atas')
+    @include('partials.kepala-halaman', ['warna' => 'k-ungu', 'judulHalaman' => 'Project', 'pengantar' => 'Hal yang kubuat, dari riset satelit sampai game untuk murid les.'])
+@endsection
 
-@section('konten')
-    <p class="label-bagian">Halaman</p>
+@section('isi')
+    <div class="lebar halaman">
+        @if ($karya = $projects->get('karya'))
+            <div class="karya-kisi">
+                @foreach ($karya as $project)
+                    <x-kartu-karya :project="$project" :besar="$loop->first" judul="h2" />
+                @endforeach
+            </div>
+        @endif
 
-    <h1 class="font-judul text-4xl md:text-5xl font-semibold mt-3 leading-tight">
-        Project
-    </h1>
-
-    <p class="mt-4 max-w-baca text-ink-soft">
-        Beberapa hal yang pernah dikerjakan, dari kuliah, riset, sampai project pribadi.
-    </p>
-
-    @if ($projects->isEmpty())
-        <p class="mt-10 text-ink-soft">Belum ada project yang ditambahkan.</p>
-    @else
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach ($projects as $project)
-                <x-kartu-project :project="$project" />
+        @if ($riset = $projects->get('riset'))
+            <div class="sub">
+                <h2>Riset dan data</h2>
+                <p>Dikerjakan sendiri, bersama tim, atau bersama dosen.</p>
+            </div>
+            @foreach ($riset as $project)
+                <article @class(['riset', "w-{$project->warna}", 'gelap' => $project->gelap()])>
+                    @if ($gambar = $project->gambarUrls()[0] ?? null)
+                        <x-gambar :urls="$gambar" ukuran="(min-width: 768px) 380px, 120px" />
+                    @endif
+                    <div>
+                        <h3>{{ $project->nama }}</h3>
+                        <p>{{ $project->ringkasan }}</p>
+                        @if ($project->alat)<p class="alat">{{ $project->alat }}</p>@endif
+                        @if ($tujuan = $project->tujuan())
+                            <a class="tb putih" href="{{ $tujuan }}" rel="noopener" aria-label="{{ $project->labelTombol() }}: {{ $project->nama }}">{{ $project->labelTombol() }}</a>
+                        @endif
+                    </div>
+                </article>
             @endforeach
-        </div>
-    @endif
+        @endif
+
+        @if ($lainnya = $projects->get('lainnya'))
+            <div class="sub">
+                <h2>Yang lain di GitHub</h2>
+                <p>Klik namanya untuk melihat kodenya.</p>
+            </div>
+            <ul class="repo">
+                @foreach ($lainnya as $project)
+                    <li><a href="{{ $project->tujuan() }}" rel="noopener"><strong>{{ $project->nama }}</strong><span>{{ $project->ringkasan }}</span></a></li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
 @endsection

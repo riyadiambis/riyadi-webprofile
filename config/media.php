@@ -7,6 +7,7 @@
 return [
     'batas_unggah_kb' => 10 * 1024,
 
+    'batas_piksel' => 50_000_000,
     'kualitas_webp' => 82,
 
     'turunan' => [

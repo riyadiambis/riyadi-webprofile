@@ -2,17 +2,15 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Komponen\UnggahGambar;
 use App\Models\Profile;
 use App\Models\SiteText;
-use App\Services\PipelineGambar;
 use BackedEnum;
 use Filament\Actions\Action;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Panel;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form;
@@ -21,36 +19,23 @@ use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Illuminate\Support\Arr;
 
 /**
- * Satu-satunya halaman untuk seluruh isi beranda: foto profil, enam
- * tautan sosial, dan teks perkenalan/penutup dwibahasa.
+ * Satu-satunya halaman untuk teks beranda, foto hero, dan kontak.
+ * Tidak boleh ada menu kedua untuk isi yang sama.
  *
- * Menggantikan Dasbor bawaan Filament — halaman ini yang menempati path
- * '/' panel, jadi login mendarat langsung di sini. Menu "Teks beranda"
- * yang dulu terpisah dilebur ke sini; tidak boleh ada dua menu untuk
- * satu halaman publik.
- *
- * Menyimpan ke DUA tabel sekali simpan: `profiles` (satu baris) dan
- * `site_texts` (dua baris berkunci perkenalan/penutup). site_texts
- * sengaja tetap jadi tabel sendiri, lihat docs/keputusan.md.
+ * Menyimpan ke dua tabel sekali simpan: `profiles` (satu baris) dan
+ * `site_texts` (satu baris per kunci), lihat docs/keputusan.md.
  */
 class Beranda extends Page implements HasSchemas
 {
     use InteractsWithSchemas;
 
-    protected static string $routePath = '/';
+    /** @var array<int, string> */
+    private const KOLOM_PROFIL = ['foto', 'email', 'whatsapp', 'linkedin', 'github', 'tiktok', 'instagram', 'youtube'];
 
-    /**
-     * Menempati path '/' panel, menggantikan Dasbor. Properti
-     * $routePath saja tidak cukup — Filament membacanya lewat metode
-     * ini, persis seperti Dashboard bawaan.
-     */
-    public static function getRoutePath(Panel $panel): string
-    {
-        return static::$routePath;
-    }
+    protected static ?string $slug = 'beranda';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedHome;
 
@@ -85,21 +70,9 @@ class Beranda extends Page implements HasSchemas
 
     public function mount(): void
     {
-        $profil = Profile::ambil();
-        $teks = SiteText::whereIn('kunci', ['perkenalan', 'penutup'])->get()->keyBy('kunci');
-
         $this->form->fill([
-            'foto' => $profil->foto,
-            'email' => $profil->email,
-            'linkedin' => $profil->linkedin,
-            'github' => $profil->github,
-            'tiktok' => $profil->tiktok,
-            'instagram' => $profil->instagram,
-            'youtube' => $profil->youtube,
-            'perkenalan_id' => $teks->get('perkenalan')?->nilai_id,
-            'perkenalan_en' => $teks->get('perkenalan')?->nilai_en,
-            'penutup_id' => $teks->get('penutup')?->nilai_id,
-            'penutup_en' => $teks->get('penutup')?->nilai_en,
+            ...Profile::ambil()->only(self::KOLOM_PROFIL),
+            ...SiteText::semua(),
         ]);
     }
 
@@ -109,55 +82,56 @@ class Beranda extends Page implements HasSchemas
             ->statePath('data')
             ->columns(1)
             ->components([
-                Section::make('Foto profil')
-                    ->description('Diproses jadi tiga ukuran WebP seperti gambar lain. Kosongkan kalau belum ada — beranda menampilkan kotak inisial sebagai gantinya.')
+                Section::make('Bagian atas')
                     ->schema([
-                        FileUpload::make('foto')
-                            ->label('')
-                            ->image()
-                            ->disk('public')
-                            ->maxSize(config('media.batas_unggah_kb'))
-                            ->saveUploadedFileUsing(function (TemporaryUploadedFile $file): string {
-                                return app(PipelineGambar::class)->proses($file, 'profil')['thumb'];
-                            })
-                            ->columnSpanFull(),
+                        TextInput::make('jabatan')
+                            ->required()
+                            ->maxLength(60),
+                        Textarea::make('perkenalan')
+                            ->required()
+                            ->maxLength(220)
+                            ->rows(3),
+                        UnggahGambar::make('foto', 'profil')
+                            ->label('Foto diri')
+                            ->helperText('PNG atau WebP tanpa latar, tegak. Kosongkan untuk memakai foto memegang laptop.'),
                     ]),
 
-                Section::make('Tautan sosial')
-                    ->description('Tautan yang dikosongkan tidak dirender di beranda — tombolnya hilang, bukan tampil mati.')
+                Section::make('Kontak dan tautan')
+                    ->description('Yang dikosongkan tidak muncul di web.')
                     ->schema([
-                        TextInput::make('email')
-                            ->label('Email')
-                            ->email()
-                            ->maxLength(255)
-                            ->helperText('Dipakai tombol Email dan tombol "Kirim email" di bagian penutup.'),
+                        TextInput::make('whatsapp')
+                            ->label('Nomor WhatsApp')
+                            ->tel()
+                            ->regex('/^(\+?62|0)8[0-9\s-]{7,14}$/')
+                            ->placeholder('08xx')
+                            ->helperText('Nomor ini bisa dilihat semua pengunjung.'),
+                        TextInput::make('email')->label('Email')->email()->required()->maxLength(255),
                         TextInput::make('linkedin')->label('LinkedIn')->url()->maxLength(255),
                         TextInput::make('github')->label('GitHub')->url()->maxLength(255),
-                        TextInput::make('tiktok')->label('TikTok')->url()->maxLength(255),
                         TextInput::make('instagram')->label('Instagram')->url()->maxLength(255),
                         TextInput::make('youtube')->label('YouTube')->url()->maxLength(255),
+                        TextInput::make('tiktok')->label('TikTok')->url()->maxLength(255),
                     ])
                     ->columns(2),
 
-                Section::make('Teks beranda')
-                    ->description('Bahasa Inggris opsional. Beranda jatuh ke bahasa Indonesia kalau kosong, lihat docs/fitur/05-dwibahasa.md.')
+                Section::make('Cerita pribadi')
                     ->schema([
-                        Textarea::make('perkenalan_id')
-                            ->label('Perkenalan — Indonesia')
-                            ->required()
-                            ->rows(5),
-                        Textarea::make('perkenalan_en')
-                            ->label('Perkenalan — Inggris')
-                            ->rows(5),
-                        Textarea::make('penutup_id')
-                            ->label('Penutup — Indonesia')
-                            ->required()
-                            ->rows(5),
-                        Textarea::make('penutup_en')
-                            ->label('Penutup — Inggris')
-                            ->rows(5),
-                    ])
-                    ->columns(2),
+                        TextInput::make('cerita_judul')->label('Judul')->required()->maxLength(120),
+                        Textarea::make('cerita_isi')->label('Isi')->required()->maxLength(500)->rows(4),
+                        TextInput::make('cerita_tautan')->label('Tautan video')->url()->maxLength(255),
+                    ]),
+
+                Section::make('Ajakan di bagian bawah')
+                    ->schema([
+                        TextInput::make('penutup_judul')->label('Judul')->required()->maxLength(60),
+                        Textarea::make('penutup')->label('Kalimat ajakan')->required()->maxLength(200)->rows(2),
+                    ]),
+
+                Section::make('Tampilan di Google')
+                    ->schema([
+                        Textarea::make('seo_deskripsi')->label('Deskripsi singkat')->required()->maxLength(160)->rows(2)
+                            ->helperText('Paling banyak 160 huruf.'),
+                    ]),
             ]);
     }
 
@@ -165,24 +139,10 @@ class Beranda extends Page implements HasSchemas
     {
         $data = $this->form->getState();
 
-        Profile::ambil()->update([
-            'foto' => $data['foto'] ?: null,
-            'email' => $data['email'] ?: null,
-            'linkedin' => $data['linkedin'] ?: null,
-            'github' => $data['github'] ?: null,
-            'tiktok' => $data['tiktok'] ?: null,
-            'instagram' => $data['instagram'] ?: null,
-            'youtube' => $data['youtube'] ?: null,
-        ]);
+        Profile::ambil()->update(array_map(fn ($nilai) => $nilai ?: null, Arr::only($data, self::KOLOM_PROFIL)));
 
-        foreach (['perkenalan', 'penutup'] as $kunci) {
-            SiteText::updateOrCreate(
-                ['kunci' => $kunci],
-                [
-                    'nilai_id' => $data["{$kunci}_id"],
-                    'nilai_en' => $data["{$kunci}_en"] ?: null,
-                ],
-            );
+        foreach (array_keys(SiteText::BAWAAN) as $kunci) {
+            SiteText::updateOrCreate(['kunci' => $kunci], ['nilai_id' => (string) $data[$kunci]]);
         }
 
         Notification::make()->success()->title('Beranda tersimpan')->send();

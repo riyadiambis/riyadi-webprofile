@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Berurutan;
+use App\Models\Concerns\MembersihkanGambar;
 use App\Services\TurunanGambar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,8 +16,41 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Project extends Model
 {
+    use Berurutan, MembersihkanGambar;
+
+    /** Bagian halaman /project tempat project ini muncul. */
+    public const KATEGORI = [
+        'karya' => 'Karya (kartu besar bergambar)',
+        'riset' => 'Riset dan data (baris bergambar)',
+        'lainnya' => 'Yang lain di GitHub (daftar nama)',
+    ];
+
+    /** Bingkai gambar di kartu karya. */
+    public const BENTUK = [
+        'layar' => 'Layar laptop',
+        'hape' => 'Layar HP',
+        'penuh' => 'Gambar penuh',
+    ];
+
+    /** Nama warna, nilainya ada di resources/css/app.css. */
+    public const WARNA = [
+        'jingga' => 'Jingga', 'arang' => 'Arang (gelap)', 'langit' => 'Biru langit',
+        'laut' => 'Biru laut (gelap)', 'daun' => 'Hijau daun', 'malam' => 'Biru malam (gelap)',
+        'mint' => 'Mint', 'lavender' => 'Lavender',
+    ];
+
+    public const WARNA_GELAP = ['arang', 'laut', 'malam'];
+
     protected $fillable = [
         'nama',
+        'service_id',
+        'tautan',
+        'label_tombol',
+        'alat',
+        'kategori',
+        'bentuk',
+        'warna',
+        'tampil',
         'ringkasan',
         'ringkasan_en',
         'gambar',
@@ -30,7 +65,18 @@ class Project extends Model
         return [
             'gambar' => 'array',
             'dipin' => 'boolean',
+            'tampil' => 'boolean',
         ];
+    }
+
+    protected function kolomGambar(): array
+    {
+        return ['gambar'];
+    }
+
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
     }
 
     /**
@@ -51,7 +97,29 @@ class Project extends Model
      */
     public function bisaDiklik(): bool
     {
-        return filled($this->post_id) && $this->post?->status === 'terbit';
+        return filled($this->post_id)
+            && $this->post?->status === 'terbit'
+            && $this->post->terbit_pada?->lessThanOrEqualTo(now());
+    }
+
+    /** Tautan langsung didahulukan, lalu tulisannya. Null berarti kartunya diam. */
+    public function tujuan(): ?string
+    {
+        return match (true) {
+            filled($this->tautan) => $this->tautan,
+            $this->bisaDiklik() => route('journal.tulisan', $this->post->slug),
+            default => null,
+        };
+    }
+
+    public function labelTombol(): string
+    {
+        return $this->label_tombol ?: (filled($this->tautan) ? 'Buka' : 'Baca ceritanya');
+    }
+
+    public function gelap(): bool
+    {
+        return in_array($this->warna, self::WARNA_GELAP, true);
     }
 
     /**

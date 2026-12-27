@@ -1,48 +1,44 @@
-@extends('layouts.publik', ['bahasaHalaman' => 'id'])
+@php($bagian = 'galeri')
+@extends('layouts.publik', [ 'judul' => 'Galeri | Rahmat Riyadi', 'deskripsi' => 'Foto-foto yang ingin kuingat, dari mengajar di desa sampai membawa robot ke IKN.', 'kanonik' => route('galeri')])
 
+@section('atas')
+    @include('partials.kepala-halaman', ['warna' => 'k-langit', 'judulHalaman' => 'Galeri', 'pengantar' => 'Cerita yang ingin kuingat, dari desa sampai IKN. Klik fotonya untuk memperbesar.'])
+@endsection
 
-@section('judul', 'Galeri')
-
-@section('konten')
-    <p class="label-bagian">Halaman</p>
-
-    <h1 class="font-judul text-4xl md:text-5xl font-semibold mt-3 leading-tight">
-        Galeri
-    </h1>
-
-    <p class="mt-6 max-w-baca text-ink-soft">
-        Kumpulan foto pribadi. Klik salah satu untuk melihatnya besar, lengkap dengan caption.
-    </p>
-
-    @if ($photos->isEmpty())
-        <p class="mt-10 text-ink-soft">Belum ada foto yang ditambahkan.</p>
-    @else
-        <div class="mt-10 overflow-hidden rounded-kartu border-tegas border-ink shadow-offset bg-card">
-            <div class="grid grid-cols-3 gap-0.5 md:grid-cols-4 lg:grid-cols-5">
-                @foreach ($photos as $index => $photo)
-                    @php($urls = $photo->gambarUrls())
-
-                    <button
-                        type="button"
-                        data-lightbox-trigger
-                        data-galeri-grup
-                        data-indeks="{{ $index }}"
-                        data-src="{{ $urls['penuh'] }}"
-                        data-alt="{{ $photo->caption ?: 'Foto galeri' }}"
-                        data-caption="{{ $photo->caption }}"
-                        class="relative aspect-square cursor-zoom-in overflow-hidden transition-opacity hover:opacity-85"
-                        aria-label="Perbesar foto"
-                    >
-                        <img
-                            src="{{ $urls['thumb'] }}"
-                            alt="{{ $photo->caption ?: 'Foto galeri' }}"
-                            loading="{{ $index < 8 ? 'eager' : 'lazy' }}"
-                            decoding="async"
-                            class="h-full w-full object-cover"
-                        >
-                    </button>
+@section('isi')
+    <div class="galeri">
+        <nav class="bab" aria-label="Cerita" data-bab>
+            <div class="lebar">
+                @foreach ($cerita as $c)
+                    <a class="chip" href="#{{ $c->slug }}">{{ $c->label }}</a>
                 @endforeach
             </div>
-        </div>
-    @endif
+        </nav>
+        @foreach ($cerita as $c)
+            <section class="bagian" id="{{ $c->slug }}" aria-labelledby="j-{{ $c->slug }}">
+                <div class="lebar">
+                    <div class="bagian-kepala">
+                        <h2 id="j-{{ $c->slug }}">{{ $c->judul }}</h2>
+                        <p>{{ $c->isi }}</p>
+                    </div>
+                    <div class="foto-kisi lipat" data-foto-kisi>
+                        @foreach ($c->fotoTampil as $foto)
+                            @php($urls = $foto->gambarUrls())
+                            <button type="button" @class(['foto', 'sisa' => $loop->index >= 5]) data-perbesar="{{ $urls['penuh'] }}" data-keterangan="{{ $foto->caption }}" aria-label="Perbesar: {{ $foto->caption ?: 'foto '.$loop->iteration }}" style="--r: {{ $foto->rasio() }}">
+                                <x-gambar :urls="$urls" ukuran="(min-width: 768px) 320px, 50vw" />
+                                @if ($foto->caption)<span aria-hidden="true">{{ $foto->caption }}</span>@endif
+                            </button>
+                        @endforeach
+                    </div>
+                    @if ($c->fotoTampil->count() > 5)
+                        <button class="tb garis lagi" type="button" data-lagi>Lihat semua {{ $c->fotoTampil->count() }} foto</button>
+                    @endif
+                </div>
+            </section>
+        @endforeach
+    </div>
+@endsection
+
+@section('akhir')
+    @include('partials.pembesar')
 @endsection

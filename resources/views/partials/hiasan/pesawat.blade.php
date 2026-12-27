@@ -1,0 +1,1 @@
+<svg class="pesawat {{ $kelas ?? '' }}" aria-hidden="true" width="40" height="40" viewBox="0 0 48 48"><path d="M2 20 46 24 2 6 11 22Z" fill="#ffffff"/><path d="M2 42 46 24 11 24Z" fill="#dcdcf2"/><path d="M11 22 46 24 11 25Z" fill="#b8b6da"/></svg>

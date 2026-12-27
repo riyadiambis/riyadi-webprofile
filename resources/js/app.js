@@ -1,251 +1,126 @@
-// Lightbox terpadu, dipasang satu kali di layout dan dipakai bersama
-// oleh gambar di dalam tulisan journal (Fase 2B) dan foto galeri
-// (Fase 4). Vanilla JS, tanpa paket pihak ketiga.
-//
-// Gambar artikel membuka satu gambar saja: tanpa navigasi dan tanpa
-// caption, persis perilaku Fase 2B. Foto galeri membuka grup dan
-// menambahkan tombol maju/mundur, panah keyboard, geser di layar
-// sentuh, dan caption.
-document.addEventListener('DOMContentLoaded', () => {
-    const overlay = document.querySelector('[data-lightbox-overlay]');
+const akar = document.documentElement;
+const tenang = matchMedia('(prefers-reduced-motion: reduce)');
+const satu = (s, d = document) => d.querySelector(s);
+const semua = (s, d = document) => [...d.querySelectorAll(s)];
 
-    if (!overlay) {
-        return;
-    }
+akar.classList.add('js');
 
-    const gambar = overlay.querySelector('[data-lightbox-image]');
-    const caption = overlay.querySelector('[data-lightbox-caption]');
-    const tautanPenuh = overlay.querySelector('[data-lightbox-penuh]');
-    const tombolSebelum = overlay.querySelector('[data-lightbox-sebelum]');
-    const tombolSesudah = overlay.querySelector('[data-lightbox-sesudah]');
-    const tombolTutup = overlay.querySelector('[data-lightbox-close]');
+// Menu HP
+const tombolMenu = satu('[data-buka-menu]');
+if (tombolMenu) {
+    const daftar = document.getElementById(tombolMenu.getAttribute('aria-controls'));
+    const atur = (buka) => {
+        daftar.classList.toggle('buka', buka);
+        tombolMenu.setAttribute('aria-expanded', buka);
+        tombolMenu.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
+    };
+    const terbuka = () => daftar.classList.contains('buka');
+    tombolMenu.addEventListener('click', () => atur(!terbuka()));
+    document.addEventListener('click', (e) => { if (terbuka() && !tombolMenu.contains(e.target)) atur(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && terbuka()) { atur(false); tombolMenu.focus(); } });
+}
 
-    // Elemen latar (header, main, footer) — semua anak <body> selain
-    // overlay itu sendiri. Dibuat inert saat overlay terbuka supaya
-    // Tab tidak bisa menembus ke tautan/tombol di belakangnya.
-    const elemenLatar = [...document.body.children].filter((el) => el !== overlay);
+// Menu cepat muncul setelah layar pertama terlewati, sembunyi lagi di bagian kontak
+const cepat = satu('[data-cepat]'), kontak = document.getElementById('kontak');
+if (cepat) {
+    const atur = () => cepat.classList.toggle('ada', scrollY > innerHeight * .7 && kontak.getBoundingClientRect().top > innerHeight * .4);
+    addEventListener('scroll', atur, { passive: true });
+    atur();
+}
 
-    let grup = [];
-    let indeks = 0;
-    let fokusSemula = null;
+// Hiasan berhenti bergerak saat tidak terlihat
+const mata = new IntersectionObserver((d) => d.forEach((e) => e.target.classList.toggle('diam', !e.isIntersecting)));
+semua('.hero, .kaki').forEach((e) => mata.observe(e));
 
-    function tampilkan() {
-        const item = grup[indeks];
-
-        gambar.src = item.src;
-        gambar.alt = item.alt || '';
-        tautanPenuh.href = item.src;
-
-        if (item.caption) {
-            caption.textContent = item.caption;
-            caption.hidden = false;
-        } else {
-            caption.hidden = true;
-        }
-
-        const adaNavigasi = grup.length > 1;
-        tombolSebelum.hidden = !adaNavigasi;
-        tombolSesudah.hidden = !adaNavigasi;
-    }
-
-    function buka(daftar, indeksBaru) {
-        fokusSemula = document.activeElement;
-        grup = daftar;
-        indeks = indeksBaru;
-
-        tampilkan();
-        overlay.classList.remove('hidden');
-        overlay.classList.add('flex');
-        overlay.removeAttribute('inert');
-        elemenLatar.forEach((el) => el.setAttribute('inert', ''));
-        document.body.classList.add('overflow-hidden');
-        tombolTutup.focus();
-    }
-
-    function tutup() {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
-        overlay.setAttribute('inert', '');
-        elemenLatar.forEach((el) => el.removeAttribute('inert'));
-        gambar.src = '';
-        tautanPenuh.href = '';
-        document.body.classList.remove('overflow-hidden');
-
-        if (fokusSemula) {
-            fokusSemula.focus();
-        }
-    }
-
-    function geser(arah) {
-        if (grup.length < 2) {
-            return;
-        }
-
-        indeks = (indeks + arah + grup.length) % grup.length;
-        tampilkan();
-    }
-
-    const pemicuGaleri = [...document.querySelectorAll('[data-lightbox-trigger][data-galeri-grup]')];
-
-    document.querySelectorAll('[data-lightbox-trigger]').forEach((tombol) => {
-        tombol.addEventListener('click', () => {
-            if (tombol.dataset.galeriGrup !== undefined) {
-                buka(
-                    pemicuGaleri.map((pemicu) => ({
-                        src: pemicu.dataset.src,
-                        alt: pemicu.dataset.alt || '',
-                        caption: pemicu.dataset.caption || '',
-                    })),
-                    Number(tombol.dataset.indeks) || 0,
-                );
-
-                return;
-            }
-
-            buka(
-                [{ src: tombol.dataset.src, alt: tombol.dataset.alt || '', caption: '' }],
-                0,
-            );
+// Foto hero mengikuti kursor
+semua('[data-gerak]').forEach((h) => {
+    let antre = 0;
+    h.addEventListener('pointermove', (e) => {
+        if (tenang.matches || e.pointerType === 'touch' || antre) return;
+        antre = requestAnimationFrame(() => {
+            antre = 0;
+            const r = h.getBoundingClientRect();
+            h.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+            h.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
         });
     });
+});
 
-    overlay.querySelectorAll('[data-lightbox-close]').forEach((tombol) => {
-        tombol.addEventListener('click', tutup);
+// Saringan journal
+semua('[data-saring]').forEach((b) => b.addEventListener('click', () => {
+    semua('[data-saring]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    semua('[data-topik]').forEach((x) => { x.hidden = b.dataset.saring !== '' && x.dataset.topik !== b.dataset.saring; });
+}));
+
+// Buka sisa foto
+semua('[data-lagi]').forEach((b) => b.addEventListener('click', () => {
+    const kisi = b.previousElementSibling;
+    kisi.classList.add('semua');
+    b.remove();
+    satu('.sisa', kisi)?.focus({ preventScroll: true });
+}));
+
+// Pembesar foto. Isinya mengikuti kelompok foto yang diklik.
+const pembesar = satu('[data-pembesar]');
+if (pembesar) {
+    const gambar = satu('img', pembesar), ket = satu('p', pembesar);
+    let grup = [], i = 0, x0 = null;
+    const tampil = (n) => {
+        i = (n + grup.length) % grup.length;
+        gambar.src = grup[i].dataset.perbesar;
+        gambar.alt = ket.textContent = grup[i].dataset.keterangan ?? '';
+    };
+    semua('[data-perbesar]').forEach((b) => b.addEventListener('click', () => {
+        grup = semua('[data-perbesar]', b.closest('[data-foto-kisi], .prosa'));
+        semua('[data-geser]', pembesar).forEach((t) => { t.hidden = grup.length < 2; });
+        tampil(grup.indexOf(b));
+        pembesar.showModal();
+        document.body.style.overflow = 'hidden';
+    }));
+    semua('[data-geser]', pembesar).forEach((t) => t.addEventListener('click', () => tampil(i + Number(t.dataset.geser))));
+    satu('[data-tutup]', pembesar).addEventListener('click', () => pembesar.close());
+    pembesar.addEventListener('click', (e) => { if (e.target === pembesar) pembesar.close(); });
+    pembesar.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        (grup[i]?.offsetParent ? grup[i] : grup[0])?.focus({ preventScroll: true });
     });
-
-    tombolSebelum.addEventListener('click', () => geser(-1));
-    tombolSesudah.addEventListener('click', () => geser(1));
-
-    // Klik di luar gambar (langsung pada latar overlay) juga menutup.
-    overlay.addEventListener('click', (peristiwa) => {
-        if (peristiwa.target === overlay) {
-            tutup();
-        }
+    pembesar.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') tampil(i + 1);
+        if (e.key === 'ArrowLeft') tampil(i - 1);
     });
-
-    document.addEventListener('keydown', (peristiwa) => {
-        if (overlay.classList.contains('hidden')) {
-            return;
-        }
-
-        if (peristiwa.key === 'Escape') {
-            tutup();
-        }
-
-        if (peristiwa.key === 'ArrowLeft') {
-            geser(-1);
-        }
-
-        if (peristiwa.key === 'ArrowRight') {
-            geser(1);
-        }
+    pembesar.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    pembesar.addEventListener('pointerup', (e) => {
+        if (x0 !== null && grup.length > 1 && Math.abs(e.clientX - x0) > 60) tampil(i + (e.clientX < x0 ? 1 : -1));
+        x0 = null;
     });
+}
 
-    // Navigasi geser di layar sentuh, khusus mode galeri.
-    let sentuhAwalX = null;
-
-    overlay.addEventListener(
-        'touchstart',
-        (peristiwa) => {
-            if (peristiwa.touches.length === 1) {
-                sentuhAwalX = peristiwa.touches[0].clientX;
-            }
-        },
-        { passive: true },
-    );
-
-    overlay.addEventListener('touchend', (peristiwa) => {
-        if (sentuhAwalX === null) {
-            return;
+// Salin email
+semua('[data-salin]').forEach((b) => {
+    const awal = b.textContent;
+    b.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(b.dataset.salin);
+            b.textContent = 'Alamat email tersalin';
+        } catch {
+            b.textContent = b.dataset.salin;
         }
-
-        const akhirX = peristiwa.changedTouches[0].clientX;
-        const jarak = akhirX - sentuhAwalX;
-        sentuhAwalX = null;
-
-        if (Math.abs(jarak) < 40) {
-            return;
-        }
-
-        geser(jarak < 0 ? 1 : -1);
+        b.classList.add('ok');
+        setTimeout(() => { b.textContent = awal; b.classList.remove('ok'); }, 2600);
     });
 });
 
-// Pergantian gambar otomatis pada kartu project, sesuai
-// docs/fitur/02-project.md. Vanilla JS, tanpa paket pihak ketiga.
-//
-// Tiap kartu punya timer sendiri dengan jeda awal acak — bukan satu
-// interval global — supaya kartu-kartu tidak berganti serentak. Kalau
-// prefers-reduced-motion aktif, blok ini tidak memasang timer sama
-// sekali; gambar pertama tetap tampil diam.
-document.addEventListener('DOMContentLoaded', () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-    }
-
-    document.querySelectorAll('[data-slider-gambar]').forEach((kontainer) => {
-        const gambar = kontainer.querySelectorAll('img');
-
-        if (gambar.length < 2) {
-            return;
-        }
-
-        const jeda = parseInt(kontainer.dataset.jeda, 10) || 3000;
-        let indeks = 0;
-
-        function ganti() {
-            gambar[indeks].classList.replace('opacity-100', 'opacity-0');
-            indeks = (indeks + 1) % gambar.length;
-            gambar[indeks].classList.replace('opacity-0', 'opacity-100');
-        }
-
-        // Jeda awal acak per kartu, bukan interval global bersama.
-        const jedaAwal = Math.random() * jeda;
-
-        setTimeout(() => {
-            ganti();
-            setInterval(ganti, jeda);
-        }, jedaAwal);
-    });
-});
-
-// Slider beranda (Fase 5), sesuai docs/fitur/04-beranda.md. Vanilla
-// JS, tanpa paket pihak ketiga.
-//
-// Slider DIAM — tidak ada timer di sini. Dua mekanisme penggeser:
-// sentuhan di HP lewat guliran native browser (dipasang di Blade
-// dengan overflow-x-auto + snap), dan tombol panah di desktop lewat
-// scrollBy di bawah. Panah disembunyikan kalau isinya tidak melimpah
-// (dan selalu tersembunyi di layar kecil lewat kelas md:flex di
-// Blade). Ini berbeda dari kode geser lightbox yang berpindah satu
-// gambar secara diskrit — kebutuhannya memang berbeda, lihat
-// docs/keputusan.md.
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-slider-geser]').forEach((bagian) => {
-        const layar = bagian.querySelector('[data-slider-layar]');
-        const tombolKiri = bagian.querySelector('[data-slider-kiri]');
-        const tombolKanan = bagian.querySelector('[data-slider-kanan]');
-
-        if (!layar || !tombolKiri || !tombolKanan) {
-            return;
-        }
-
-        const sejajarkan = () => {
-            const bisaDigeser = layar.scrollWidth > layar.clientWidth + 1;
-            tombolKiri.hidden = !bisaDigeser;
-            tombolKanan.hidden = !bisaDigeser;
-        };
-
-        const geser = (arah) => {
-            const kartu = layar.querySelector(':scope > *');
-            const lebar = kartu ? kartu.offsetWidth : layar.clientWidth;
-            layar.scrollBy({ left: arah * lebar, behavior: 'smooth' });
-        };
-
-        tombolKiri.addEventListener('click', () => geser(-1));
-        tombolKanan.addEventListener('click', () => geser(1));
-
-        sejajarkan();
-        window.addEventListener('resize', sejajarkan);
-    });
+// Tandai cerita yang sedang dibaca di galeri
+semua('[data-bab]').forEach((n) => {
+    const wadah = n.firstElementChild, tautan = semua('a', n);
+    const lihat = new IntersectionObserver((d) => d.forEach((e) => {
+        if (!e.isIntersecting) return;
+        tautan.forEach((a) => {
+            if (a.hash !== `#${e.target.id}`) return a.removeAttribute('aria-current');
+            a.setAttribute('aria-current', 'true');
+            wadah.scrollTo({ left: a.offsetLeft - 24, behavior: tenang.matches ? 'auto' : 'smooth' });
+        });
+    }), { rootMargin: '-30% 0px -65% 0px' });
+    addEventListener('scroll', () => { if (scrollY < 80) tautan.forEach((a) => a.removeAttribute('aria-current')); }, { passive: true });
+    tautan.forEach((a) => { const b = document.getElementById(a.hash.slice(1)); if (b) lihat.observe(b); });
 });

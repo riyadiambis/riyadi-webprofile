@@ -8,6 +8,8 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class PhotosTable
@@ -16,22 +18,30 @@ class PhotosTable
     {
         return $table
             ->defaultSort('urutan')
+            ->reorderable('urutan')
             ->columns([
                 ImageColumn::make('gambar')
                     ->label('')
                     ->size(72)
-                    ->getStateUsing(fn (Photo $record): string => $record->gambarUrls()['thumb']),
+                    ->disk('public')
+                    ->state(fn (Photo $record): string => $record->gambar.'/thumb.webp'),
                 TextColumn::make('caption')
-                    ->placeholder('— tanpa caption —')
+                    ->placeholder('tanpa caption')
                     ->limit(40)
                     ->searchable(),
                 TextColumn::make('diambil_pada')
                     ->date('d M Y')
-                    ->placeholder('—')
+                    ->placeholder('belum diisi')
                     ->sortable(),
-                TextColumn::make('urutan')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('story.label')
+                    ->label('Cerita')
+                    ->placeholder('belum masuk cerita'),
+                ToggleColumn::make('tampil'),
+            ])
+            ->filters([
+                SelectFilter::make('story')
+                    ->label('Cerita')
+                    ->relationship('story', 'label'),
             ])
             ->recordActions([
                 EditAction::make(),

@@ -10,11 +10,12 @@ class JournalController extends Controller
 {
     public function index(): View
     {
-        $posts = Post::terbit()
-            ->latest('terbit_pada')
-            ->paginate(9);
+        $posts = Post::terbit()->latest('terbit_pada')->get();
 
-        return view('journal', ['posts' => $posts]);
+        return view('journal', [
+            'posts' => $posts,
+            'topik' => $posts->pluck('topik')->filter()->unique()->sort()->values(),
+        ]);
     }
 
     /**

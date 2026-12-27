@@ -1,0 +1,8 @@
+[Unit]
+Description=Jadwal web profil (tulisan terjadwal)
+
+[Service]
+Type=oneshot
+User=www-data
+WorkingDirectory=/var/www/webprofil
+ExecStart=/usr/bin/php artisan schedule:run

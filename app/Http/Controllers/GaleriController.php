@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Photo;
+use App\Models\Story;
 use Illuminate\View\View;
 
 class GaleriController extends Controller
 {
     public function index(): View
     {
-        $photos = Photo::orderBy('urutan')
-            ->orderBy('id')
-            ->get();
-
-        return view('galeri', ['photos' => $photos]);
+        return view('galeri', [
+            'cerita' => Story::with('fotoTampil')->tampil()->get()->filter(fn (Story $c): bool => $c->fotoTampil->isNotEmpty()),
+        ]);
     }
 }

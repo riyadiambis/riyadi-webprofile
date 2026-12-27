@@ -12,9 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             ProfileSeeder::class,
             SiteTextSeeder::class,
-            PostSeeder::class,
-            ProjectSeeder::class,
-            PhotoSeeder::class,
+            IsiAwalSeeder::class,
         ]);
     }
 }

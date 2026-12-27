@@ -20,7 +20,7 @@ Dikembangkan di laptop Windows lewat VS Code. Home server hanya dipakai untuk de
 
 Kebutuhan:
 
-- PHP 8.3 atau lebih baru, dengan ekstensi `sqlite3`, `gd` atau `imagick`, `mbstring`, `zip`.
+- PHP 8.4 atau lebih baru, dengan ekstensi `sqlite3`, `gd` (dengan WebP dan AVIF), `exif`, `intl`, `mbstring`, `zip`.
 - Composer 2.
 - Node 20 atau lebih baru.
 
@@ -92,4 +92,4 @@ Sebelum meminta review, jalankan smoke test Pest dan buktikan kriteria lolos fas
 
 ## Deploy
 
-Langkah deploy dan deploy ulang dicatat di sini pada Fase 6, supaya bisa diulang tanpa mengingat-ingat.
+Panel dipasang di mimi, web publik dikirim ke GitHub Pages lewat tombol Terbitkan. Langkah lengkapnya di `docs/fitur/09-terbitkan.md`. Deploy ulang setelah kode berubah: `sudo /var/www/webprofil/deploy/deploy.sh`.

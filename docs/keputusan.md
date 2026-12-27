@@ -170,3 +170,19 @@ php artisan filament:assets
 **Kenapa.** Keputusan pemilik: penentuan bahasa harus dilakukan di satu titik yang eksplisit di layout, bukan menyembunyikannya sebagai "trik" di dalam pemanggilan fungsi terjemahan.
 
 **Konsekuensi yang diterima.** Setiap halaman yang ingin mengunci bahasanya (seperti /journal dan /galeri) harus melewatkan variabel ini ke layout (@extends('layouts.publik', ['bahasaHalaman' => 'id'])), alih-alih memakai @section('lang', 'id').
+
+## Web publik diekspor statis, panel tetap di mimi (28 Des 2026)
+
+Menggantikan rencana Cloudflare Tunnel di PRD 5.2 dan Fitur 06. Rinciannya di `docs/fitur/09-terbitkan.md`. Controller dipanggil langsung oleh `EksporSitus`, bukan lewat permintaan HTTP, supaya sesi admin tidak ikut tertukar.
+
+## Pengalih bahasa dilepas (28 Des 2026)
+
+Tampilan baru yang disetujui tidak punya tombol ID/EN dan halaman statis tidak bisa membaca cookie. Middleware `SetLocale`, rute `/bahasa`, dan folder `lang/` dihapus. Kolom `nilai_en` dan `ringkasan_en` dibiarkan di basis data supaya terjemahan lama tidak hilang. Keputusan lama soal dwibahasa di atas tidak berlaku lagi.
+
+## Berkas gambar dihapus bersama barisnya (28 Des 2026)
+
+Trait `MembersihkanGambar` menghapus direktori turunan saat baris dihapus atau gambarnya diganti. `PembersihGambar` hanya mau menyentuh path berpola `nama/UUID`, jadi nilai kolom yang rusak tidak bisa menghapus berkas lain.
+
+## Halaman pertama panel adalah Ringkasan (28 Des 2026)
+
+Menggantikan keputusan "Beranda sebagai halaman utama panel". Beranda tetap satu-satunya tempat menyunting teks beranda dan kontak.

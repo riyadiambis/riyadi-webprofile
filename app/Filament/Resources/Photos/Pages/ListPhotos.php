@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Photos\Pages;
 
+use App\Filament\Komponen\UnggahBanyakFoto;
 use App\Filament\Resources\Photos\PhotoResource;
 use App\Models\Photo;
 use App\Services\PipelineGambar;
@@ -21,6 +22,7 @@ class ListPhotos extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            UnggahBanyakFoto::make(),
             CreateAction::make(),
 
             Action::make('unggah_banyak')

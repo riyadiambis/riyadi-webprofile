@@ -1,28 +1,42 @@
-@php
-    $bahasaHalaman = $bahasaHalaman ?? app()->getLocale();
-@endphp
-<!DOCTYPE html>
-{{--
-    Atribut lang dan teks footer ikut bahasa aktif secara default,
-    tapi journal dan galeri MENGUNCI 'id' dengan mengirim properti
-    ['bahasaHalaman' => 'id'] dari pemanggil @extends.
---}}
-<html lang="{{ str_replace('_', '-', $bahasaHalaman) }}">
+@php($bagian ??= null)
+<!doctype html>
+<html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('judul') — {{ config('app.name') }}</title>
+    @unless (Illuminate\Support\Facades\Vite::isRunningHot())
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+    @endunless
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>{{ $judul }}</title>
+    <meta name="description" content="{{ $deskripsi }}">
+    <meta name="theme-color" content="#1b1943">
+    @if ($kanonik ?? null)
+        <link rel="canonical" href="{{ $kanonik }}">
+        <meta property="og:url" content="{{ $kanonik }}">
+    @else
+        <meta name="robots" content="noindex">
+    @endif
+    <meta property="og:type" content="{{ $jenis ?? 'website' }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="{{ $judul }}">
+    <meta property="og:description" content="{{ $deskripsi }}">
+    <meta property="og:image" content="{{ $ogGambar ?? asset('og.jpg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="{{ asset('ikon.svg') }}" type="image/svg+xml">
+    <link rel="preload" href="{{ Vite::asset('resources/fonts/plus-jakarta-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ Vite::asset('resources/fonts/dela-gothic-one.woff2') }}" as="font" type="font/woff2" crossorigin>
+    @stack('kepala')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-kertas font-isi text-ink min-h-screen flex flex-col antialiased">
-    @include('partials.header')
-
-    <main class="flex-1 w-full max-w-konten mx-auto px-6 py-bagian-hp md:py-bagian">
-        @yield('konten')
+<body>
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+    @yield('atas')
+    <main id="isi" tabindex="-1">
+        @yield('isi')
     </main>
-
-    @include('partials.footer')
-
-    @include('partials.lightbox')
+    @include('partials.kaki')
+    @include('partials.menu-cepat')
+    @yield('akhir')
 </body>
 </html>

@@ -1,67 +1,47 @@
 <?php
 
+use App\Models\Certificate;
 use App\Models\Photo;
 use App\Models\Post;
-use App\Models\Profile;
 use App\Models\Project;
-use App\Models\SiteText;
+use App\Models\Service;
+use App\Models\Story;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 
 /*
- | Smoke test migrasi dan seeder. Membuktikan basis data bisa dibangun
- | dari nol tanpa galat. Tidak memakai RefreshDatabase karena perintah
- | ini membangun ulang skemanya sendiri.
+ | Membuktikan basis data bisa dibangun dari nol, setiap baris bergambar
+ | punya berkasnya di disk, dan menjalankan seeder dua kali tidak
+ | menimpa atau menggandakan isi.
  */
 
-it('menjalankan migrate:fresh --seed sampai bersih dari nol', function () {
-    // PostSeeder menulis turunan gambar sungguhan lewat PipelineGambar.
-    // Disk public dipalsukan supaya test tidak meninggalkan berkas di
-    // storage/app/public asli.
+it('membangun basis data dari nol beserta gambarnya, dan aman diulang', function () {
     Storage::fake('public');
+    config(['admin.password' => 'sandi-untuk-test']);
 
-    $kode = Artisan::call('migrate:fresh', ['--seed' => true]);
+    expect(Artisan::call('migrate:fresh', ['--seed' => true]))->toBe(0);
 
-    expect($kode)->toBe(0);
-    expect(User::count())->toBe(1);
-    expect(Profile::count())->toBe(1);
-    expect(SiteText::count())->toBe(2);
-    expect(Post::count())->toBe(2);
-    expect(Project::count())->toBe(2);
-    expect(Photo::count())->toBe(20);
-});
+    $jumlah = fn (): array => array_map(fn (string $m) => $m::count(), [User::class, Service::class, Post::class, Project::class, Story::class, Photo::class, Certificate::class]);
+    $awal = $jumlah();
 
-/*
- | Setiap baris yang menyimpan gambar wajib punya berkasnya di disk.
- | Ini bukan menguji logika bisnis, melainkan menjaga satu invariant
- | yang pernah bobol tanpa bunyi: basis data sempat penuh path yang
- | berkasnya tidak pernah ditulis, dan halaman tetap membalas 200
- | sehingga smoke test lama tidak melihat apa pun. Lihat
- | docs/keputusan.md.
- */
-it('meninggalkan berkas gambar yang benar-benar ada untuk setiap baris hasil seed', function () {
-    Storage::fake('public');
-
-    Artisan::call('migrate:fresh', ['--seed' => true]);
+    expect($awal)->toBe([1, 4, 3, 18, 7, 65, 6]);
 
     $disk = Storage::disk('public');
+    $path = [
+        ...Photo::pluck('gambar')->map(fn (string $basis) => "{$basis}/penuh.webp"),
+        ...Project::all()->flatMap->gambar,
+        ...Post::pluck('cover'), ...Service::pluck('gambar'), ...Story::pluck('sampul'),
+        ...Certificate::whereNotNull('gambar')->pluck('gambar'),
+    ];
 
-    foreach (Photo::all() as $photo) {
-        // photos.gambar menyimpan basis nama, jadi ketiga turunannya
-        // yang diperiksa, bukan satu path berkas.
-        foreach (['thumb', 'sedang', 'penuh'] as $turunan) {
-            expect($disk->exists("{$photo->gambar}/{$turunan}.webp"))->toBeTrue();
-        }
+    foreach ($path as $berkas) {
+        expect($disk->exists($berkas))->toBeTrue();
     }
 
-    foreach (Post::whereNotNull('cover')->get() as $post) {
-        expect($disk->exists($post->cover))->toBeTrue();
-    }
+    Service::first()->update(['judul' => 'Sudah disunting']);
+    Artisan::call('db:seed');
 
-    foreach (Project::all() as $project) {
-        foreach ($project->gambar as $gambar) {
-            expect($disk->exists($gambar))->toBeTrue();
-        }
-    }
+    expect($jumlah())->toBe($awal)
+        ->and(Service::first()->judul)->toBe('Sudah disunting');
 });

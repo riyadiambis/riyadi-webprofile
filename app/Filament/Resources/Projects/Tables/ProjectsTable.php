@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\Projects\Tables;
 
+use App\Models\Project;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 
@@ -17,6 +19,7 @@ class ProjectsTable
     {
         return $table
             ->defaultSort('urutan')
+            ->reorderable('urutan')
             ->columns([
                 ImageColumn::make('gambar')
                     ->label('')
@@ -27,30 +30,18 @@ class ProjectsTable
                     ->searchable()
                     ->sortable()
                     ->weight('semibold'),
-                TextColumn::make('ringkasan')
-                    ->label('Ringkasan (Indonesia)')
-                    ->limit(40)
-                    ->tooltip(fn (?string $state): ?string => $state),
-                TextColumn::make('ringkasan_en')
-                    ->label('Ringkasan (Inggris)')
-                    ->limit(40)
-                    ->formatStateUsing(fn (?string $state): string => blank($state) ? 'belum diterjemahkan' : $state)
+                TextColumn::make('kategori')
                     ->badge()
-                    ->color(fn (?string $state): string => blank($state) ? 'danger' : 'gray'),
+                    ->formatStateUsing(fn (string $state): string => strtok(Project::KATEGORI[$state] ?? $state, '(')),
                 TextColumn::make('tahun')
                     ->sortable(),
-                TextColumn::make('post.judul')
-                    ->label('Tulisan tertaut')
-                    ->placeholder('— segera ditulis —')
-                    ->limit(30),
-                IconColumn::make('dipin')
-                    ->label('Dipin')
-                    ->boolean(),
-                TextColumn::make('urutan')
-                    ->numeric()
-                    ->sortable(),
+                ToggleColumn::make('dipin')
+                    ->label('Di beranda'),
+                ToggleColumn::make('tampil'),
             ])
             ->filters([
+                SelectFilter::make('kategori')
+                    ->options(Project::KATEGORI),
                 TernaryFilter::make('dipin')
                     ->label('Dipin di beranda'),
             ])

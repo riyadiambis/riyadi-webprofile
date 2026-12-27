@@ -1,0 +1,778 @@
+{
+  "layanan": [
+    {
+      "judul": "AI Engineer",
+      "slug": "ai-engineer",
+      "ringkasan": "Melatih model untuk gambar, peta, dan prediksi, lalu memasangnya sampai bisa dipakai.",
+      "alat": "TensorFlow, Gemini API, AI agent",
+      "gambar": "s-gizi.avif",
+      "isi": "<h2>Yang bisa dikerjakan</h2><ul><li>Model pengenal gambar, dari foto biasa sampai citra satelit</li><li>Prediksi dari data yang sudah kamu punya</li><li>Fitur AI di web atau aplikasi yang sudah berjalan</li></ul><h2>Alurnya</h2><ol><li>Kamu cerita kebutuhannya lewat WhatsApp atau email.</li><li>Kita sepakati lingkup, waktu, dan biayanya.</li><li>Aku kerjakan bertahap, tiap tahap bisa kamu coba.</li><li>Serah terima, lengkap dengan cara memakainya.</li></ol>"
+    },
+    {
+      "judul": "Website dan aplikasi",
+      "slug": "website-dan-aplikasi",
+      "ringkasan": "Profil usaha, dashboard, dan aplikasi yang bisa kamu kelola sendiri.",
+      "alat": "Laravel, Flutter",
+      "gambar": "j-rumah.avif",
+      "isi": "<h2>Yang bisa dikerjakan</h2><ul><li>Web profil dengan panel untuk mengganti isinya sendiri</li><li>Dashboard untuk memantau data</li><li>Aplikasi Android</li></ul><h2>Alurnya</h2><ol><li>Kamu cerita kebutuhannya lewat WhatsApp atau email.</li><li>Kita sepakati lingkup, waktu, dan biayanya.</li><li>Aku kerjakan bertahap, tiap tahap bisa kamu coba.</li><li>Serah terima, lengkap dengan cara memakainya.</li></ol>"
+    },
+    {
+      "judul": "Data dan peta",
+      "slug": "data-dan-peta",
+      "ringkasan": "Data mentah menjadi peta, kelompok, atau prediksi untuk mengambil keputusan.",
+      "alat": "Python, Google Earth Engine",
+      "gambar": "j-hutan.avif",
+      "isi": "<h2>Yang bisa dikerjakan</h2><ul><li>Merapikan dan mengolah data mentah</li><li>Peta interaktif dari data lapangan atau satelit</li><li>Pengelompokan wilayah atau pelanggan</li></ul><h2>Alurnya</h2><ol><li>Kamu cerita kebutuhannya lewat WhatsApp atau email.</li><li>Kita sepakati lingkup, waktu, dan biayanya.</li><li>Aku kerjakan bertahap, tiap tahap bisa kamu coba.</li><li>Serah terima, lengkap dengan cara memakainya.</li></ol>"
+    },
+    {
+      "judul": "Pelatihan AI",
+      "slug": "pelatihan-ai",
+      "ringkasan": "Melatih tim memakai AI untuk dokumen dan pekerjaan harian.",
+      "alat": "Gemini, NotebookLM",
+      "gambar": "j-kelas.avif",
+      "isi": "<h2>Yang bisa dikerjakan</h2><ul><li>Pelatihan untuk guru, kantor, atau komunitas</li><li>Praktik langsung memakai pekerjaan peserta sendiri</li><li>Materi yang bisa dibuka lagi setelah acara</li></ul><h2>Alurnya</h2><ol><li>Kamu cerita kebutuhannya lewat WhatsApp atau email.</li><li>Kita sepakati lingkup, waktu, dan biayanya.</li><li>Aku kerjakan bertahap, tiap tahap bisa kamu coba.</li><li>Serah terima, lengkap dengan cara memakainya.</li></ol>"
+    }
+  ],
+  "tulisan": [
+    {
+      "judul": "Datang ingin menjadi mata air",
+      "slug": "mata-air",
+      "topik": "Cerita",
+      "ringkasan": "Dua minggu menjadi kakak di sebuah SD di Sangatta Selatan.",
+      "cover": "g-desa.avif",
+      "tautan_project": null,
+      "label_tautan": null,
+      "terbit_pada": "2026-12-23 09:00",
+      "konten": "<p>Juli lalu, lewat program Technology Goes to Village, aku ikut mengajar dan mengenalkan komputer di SDN 006 Sangatta Selatan. Dua minggu menjadi kakak bagi adik-adik sekolah dasar.</p><h2>Dari papan ketik sampai program pertama</h2><p>Satu aula penuh, dan semuanya ingin tahu cara kerja komputer. Kami mulai dari papan ketik: mana tombol spasi, mana tombol panah. Setelah itu barulah Scratch, tempat mereka membuat program pertamanya.</p><p>Ruangannya berganti, semangatnya tetap sama. Satu per satu mulai berani maju ke depan dan menulis jawabannya sendiri di layar.</p><blockquote><p>Datang ingin menjadi mata air, pulang membawa air mata.</p></blockquote><h2>Kesempatan menjadi seorang kakak</h2><p>Aku bukan orang yang paling pandai memahami mereka. Namun, jika ada satu baris yang sempat aku tulis di lembar hidup mereka, itu sudah lebih dari cukup.</p><p>Sejak itu aku ingin tetap menjadi mata air, sekecil apa pun alirannya.</p>"
+    },
+    {
+      "judul": "Belajar sabar dari anak yang baru mengenal huruf",
+      "slug": "belajar-huruf",
+      "topik": "Mengajar",
+      "ringkasan": "Kenapa aplikasi hurufku tidak mulai dari A sampai Z.",
+      "cover": "j-kelas.avif",
+      "tautan_project": "https://riyadiambis.github.io/Mengenal-Huruf-Web/",
+      "label_tautan": "Coba Ayo Belajar Huruf",
+      "terbit_pada": "2026-12-23 08:00",
+      "konten": "<p>Aplikasi ini lahir dari kelas les yang beneran, bukan dari ide di atas kertas.</p><p>Aku mengajar dua anak yang levelnya berbeda jauh. Yang satu daya tangkapnya cepat tapi gampang bosan. Yang satunya lagi tekun, tapi butuh banyak pengulangan sebelum sesuatu menempel di ingatan.</p><h2>Kenapa harus A sampai Z?</h2><p>Aplikasi huruf yang kutemui rata-rata memaksa keduanya lewat jalur yang sama: mulai dari A, lanjut B, sampai Z. Padahal, anak yang baru kenal 5 huruf tidak butuh 26 kartu. Dia butuh 5 huruf itu diulang sampai benar-benar hafal.</p><blockquote><p>Guru yang menentukan sejauh mana anak berlatih hari ini, bukan aplikasinya.</p></blockquote><h2>Satu hal kecil yang disengaja</h2><p>Di mode tebak huruf, nama bendanya hanya disebutkan lewat suara dan tidak ditulis di layar. Jika tulisannya ikut tampil, maka anak cukup menyalin huruf pertamanya tanpa mengenali bentuknya.</p><p>Di akhir sesi, ada daftar kata yang sempat salah. Besoknya tinggal diulang. Sabar ternyata bisa dibantu dengan catatan yang rapi.</p>"
+    },
+    {
+      "judul": "Mencari bekas api dari ketinggian satelit",
+      "slug": "bekas-api-dari-satelit",
+      "topik": "Riset",
+      "ringkasan": "Kenapa tambang terbuka sering menipu peta kebakaran.",
+      "cover": "s-karhutla.avif",
+      "tautan_project": "https://riyadiambis.github.io/web-karhutla-kaltim/",
+      "label_tautan": "Buka peta karhutla",
+      "terbit_pada": "2026-12-22 21:00",
+      "konten": "<p>Ketika hutan terbakar, daunnya hilang dan tanahnya menghitam. Jejak itu tidak selalu terlihat oleh mata, namun terlihat jelas oleh satelit. Dari situlah riset ini dimulai.</p><h2>Dua foto, satu selisih</h2><p>Sentinel-2 merekam cahaya inframerah. Daun sehat memantulkan inframerah dekat, sedangkan tanah hangus lebih kuat di inframerah pendek. Jika citra sebelum dan sesudah kebakaran dibandingkan, maka muncul selisih yang bernama dNBR.</p><blockquote><p>Makin besar selisihnya, makin parah bekas terbakarnya.</p></blockquote><h2>Lalu tambang ikut menyala</h2><p>Lahan tambang yang baru dibuka juga kehilangan daun, sehingga di peta keduanya tampak mirip. Inilah yang membuat tambang perlu ditandai lebih dulu, sebelum model belajar mengenali bekas api.</p><p>Dari riset ini aku belajar satu hal: peta yang menyala merah belum tentu bercerita tentang api. Kita perlu bertanya dulu apa yang ada di bawahnya.</p>"
+    }
+  ],
+  "project": [
+    {
+      "nama": "Peringatan dini karhutla Kaltim",
+      "ringkasan": "Risiko kebakaran lahan di 203 titik Kalimantan Timur, dihitung dari data cuaca dan diuji dengan titik panas NASA.",
+      "kategori": "karya",
+      "gambar": [
+        "t-karhutla.avif"
+      ],
+      "tautan": "https://riyadiambis.github.io/web-karhutla-kaltim/",
+      "label_tombol": "Buka petanya",
+      "bentuk": "layar",
+      "warna": "jingga",
+      "dipin": true,
+      "alat": null,
+      "layanan": "data-dan-peta",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Peta Tambang Kaltim",
+      "ringkasan": "Model CNN buatanku membaca citra satelit. Akurasi uji 92,3%.",
+      "kategori": "karya",
+      "gambar": [
+        "t-tambang.avif"
+      ],
+      "tautan": "https://riyadiambis.github.io/peta-tambang-kaltim/",
+      "label_tombol": "Buka petanya",
+      "bentuk": "layar",
+      "warna": "arang",
+      "dipin": true,
+      "alat": null,
+      "layanan": "ai-engineer",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "JAGA Bahasa",
+      "ringkasan": "Periksa kata, lengkap dengan alasannya huruf demi huruf.",
+      "kategori": "karya",
+      "gambar": [
+        "t-jaga2.avif"
+      ],
+      "tautan": "https://riyadiambis.github.io/jaga-bahasa/",
+      "label_tombol": "Coba",
+      "bentuk": "hape",
+      "warna": "langit",
+      "dipin": true,
+      "alat": null,
+      "layanan": "website-dan-aplikasi",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Insap",
+      "ringkasan": "Foto struk belanja, AI yang mencatat pengeluaranmu.",
+      "kategori": "karya",
+      "gambar": [
+        "t-insap1.avif"
+      ],
+      "tautan": "https://play.google.com/store/apps/details?id=com.riyadiambis.insap",
+      "label_tombol": "Google Play",
+      "bentuk": "hape",
+      "warna": "laut",
+      "dipin": true,
+      "alat": null,
+      "layanan": "website-dan-aplikasi",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Game belajar huruf",
+      "ringkasan": "Kapibara dan slime menemani anak mengenal huruf.",
+      "kategori": "karya",
+      "gambar": [
+        "s-kapibara.avif"
+      ],
+      "tautan": "https://riyadiambis.github.io/kapibara-cari-huruf/",
+      "label_tombol": "Mainkan",
+      "bentuk": "penuh",
+      "warna": "langit",
+      "dipin": true,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "SERA-KALTIM",
+      "ringkasan": "Daun dan ranting taman: jadi kompos, mulsa, atau ditahan?",
+      "kategori": "karya",
+      "gambar": [
+        "t-sera2.avif"
+      ],
+      "tautan": "https://riyadiambis.github.io/sera-kaltim/",
+      "label_tombol": "Coba",
+      "bentuk": "hape",
+      "warna": "daun",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Web Harimau Asa",
+      "ringkasan": "Rancangan web dan portal anggota perguruan silat.",
+      "kategori": "karya",
+      "gambar": [
+        "t-harimauh.avif"
+      ],
+      "tautan": "https://riyadiambis.github.io/harimauAsaWeb/",
+      "label_tombol": "Lihat",
+      "bentuk": "hape",
+      "warna": "malam",
+      "dipin": false,
+      "alat": null,
+      "layanan": "website-dan-aplikasi",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Peta bekas kebakaran Kaltim",
+      "ringkasan": "Mencari bekas kebakaran hutan di Kalimantan Timur dari citra satelit, lalu memisahkannya dari tambang terbuka yang warnanya mirip.",
+      "kategori": "riset",
+      "gambar": [
+        "s-karhutla.avif"
+      ],
+      "tautan": null,
+      "label_tombol": "Baca ceritanya",
+      "bentuk": "penuh",
+      "warna": "jingga",
+      "dipin": false,
+      "alat": "Sentinel-2, Google Earth Engine, U-Net",
+      "layanan": "data-dan-peta",
+      "tulisan": "bekas-api-dari-satelit",
+      "tahun": "2026"
+    },
+    {
+      "nama": "Smart Nutrition Scanner",
+      "ringkasan": "Foto label gizi, lalu lihat asupan gula dan garammu. Dibuat bersama tim di DBS Foundation Coding Camp 2026.",
+      "kategori": "riset",
+      "gambar": [
+        "s-gizi.avif"
+      ],
+      "tautan": null,
+      "label_tombol": null,
+      "bentuk": "penuh",
+      "warna": "mint",
+      "dipin": false,
+      "alat": "MobileNetV2, Gemini. Hasil uji 83,86 IoU",
+      "layanan": "ai-engineer",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Peta sawit Kalimantan",
+      "ringkasan": "Mengelompokkan 56 kabupaten dan kota di Kalimantan menurut hasil sawit dan kondisi ekonominya, dari data BPS.",
+      "kategori": "riset",
+      "gambar": [
+        "s-sawit.avif"
+      ],
+      "tautan": null,
+      "label_tombol": null,
+      "bentuk": "penuh",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": "Python, K-Means",
+      "layanan": "data-dan-peta",
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Zombaca",
+      "ringkasan": "Game 3D: zombi berubah jadi hewan lucu",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/Zombaca",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Ayo Belajar Huruf",
+      "ringkasan": "Kartu huruf, tebak huruf, baca kata",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/Mengenal-Huruf-Web",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Latihan Berhitung",
+      "ringkasan": "Perkalian jarimatika untuk murid les",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/latihan-berhitung-web",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Slime Lompat Huruf",
+      "ringkasan": "Lompat menyusun kata 4 huruf",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/Game-Slime-Lompat-Huruf",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "JeliLabel",
+      "ringkasan": "Pembaca label gizi di HP, Flutter",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/jelilabel-mobile",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Pixel Quest Desk",
+      "ringkasan": "Daftar tugas bergaya game di desktop Windows",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/pixel-quest-desk-releases",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Claude x Gemini Tandem",
+      "ringkasan": "Skill untuk membagi kerja dua AI",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/claude-delegator",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    },
+    {
+      "nama": "Web Tryout TKA",
+      "ringkasan": "Latihan dan tryout SD dan SMP",
+      "kategori": "lainnya",
+      "gambar": [],
+      "tautan": "https://github.com/riyadiambis/tryout-tka-web-projects",
+      "label_tombol": null,
+      "bentuk": "layar",
+      "warna": "lavender",
+      "dipin": false,
+      "alat": null,
+      "layanan": null,
+      "tulisan": null,
+      "tahun": "2026"
+    }
+  ],
+  "cerita": [
+    {
+      "judul": "Mengabdi di Desa Sangkima",
+      "slug": "desa",
+      "label": "Mengabdi di Desa Sangkima",
+      "isi": "Dua minggu di Sangatta Selatan bersama tim Technology Goes to Village. Aku kebagian urusan sekolah dan sosialisasi keamanan digital.",
+      "sampul": "c-desa-semua3.avif",
+      "fokus": 45,
+      "utama": true,
+      "foto": [
+        [
+          "c-desa-semua3.avif",
+          "Semua tim dan warga di BPU Desa Sangkima"
+        ],
+        [
+          "c-desa-cover.avif",
+          "Giliran bicara di depan warga"
+        ],
+        [
+          "c-desa-ajar20.avif",
+          "Kelas komputer dan Scratch di SDN 006"
+        ],
+        [
+          "g-desa.avif",
+          "Mengenalkan papan ketik di SDN 006 Sangatta Selatan"
+        ],
+        [
+          "c-desa-sowan.avif",
+          "Sowan ke rumah tokoh desa"
+        ],
+        [
+          "c-desa-voli.avif",
+          "Malamnya main voli"
+        ],
+        [
+          "c-desa-twarga.avif",
+          "Sosialisasi bersama warga"
+        ],
+        [
+          "c-desa-crew1.avif",
+          "Foto dulu sebelum mulai"
+        ],
+        [
+          "c-desa-tsiap0.avif",
+          "Menyiapkan bahan di lantai"
+        ],
+        [
+          "c-desa-lampu.avif",
+          "Lampu tenaga surya di mading desa"
+        ],
+        [
+          "c-desa-gair2.avif",
+          "Selesai kegiatan di masjid desa"
+        ],
+        [
+          "c-desa-tkel2.avif",
+          "Gaya bebas satu kelompok"
+        ],
+        [
+          "c-desa-malam.avif",
+          "Satu malam sebelum pulang"
+        ]
+      ]
+    },
+    {
+      "judul": "Belajar silat dari dasar",
+      "slug": "silat",
+      "label": "Silat",
+      "isi": "Setahun latihan kuntau bersama Pertalian Silat Harimau Asa. Mulai dari belajar berdiri, tongkat, sampai mandau.",
+      "sampul": "c-silat-mandau.avif",
+      "fokus": 20,
+      "utama": false,
+      "foto": [
+        [
+          "c-silat-sunset.avif",
+          "Pemanasan terakhir sebelum gelap"
+        ],
+        [
+          "c-silat-dasar.avif",
+          "Belajar kuda-kuda dari yang paling dasar"
+        ],
+        [
+          "c-silat-tiga.avif",
+          "Mengulang gerakan bersama"
+        ],
+        [
+          "c-silat-tongkat.avif",
+          "Pertama kali pegang tongkat"
+        ],
+        [
+          "c-silat-tempa.avif",
+          "Push-up di lapangan basah"
+        ],
+        [
+          "c-silat-malam2.avif",
+          "Latihan malam"
+        ],
+        [
+          "c-silat-mandau.avif",
+          "Giliran mandau"
+        ],
+        [
+          "c-silat-cover.avif",
+          "Piagam calon pendekar"
+        ],
+        [
+          "c-silat-saudara2.avif",
+          "Datang belajar gerakan, pulang bawa saudara"
+        ]
+      ]
+    },
+    {
+      "judul": "Insap, dari tugas sampai Play Store",
+      "slug": "insap",
+      "label": "Insap",
+      "isi": "Aplikasi pencatat keuangan yang kubuat bertiga. Pernah diblokir Play Protect, sekarang sudah bisa dipasang siapa saja.",
+      "sampul": "c-insap-860.avif",
+      "fokus": 35,
+      "utama": false,
+      "foto": [
+        [
+          "c-insap-867.avif",
+          "Tim Insap di Fakultas Teknik"
+        ],
+        [
+          "c-insap-898.avif",
+          "Jaga meja di pameran EXFORIA26"
+        ],
+        [
+          "c-insap-732.avif",
+          "Struk belanja untuk menguji AI-nya"
+        ],
+        [
+          "c-insap-860.avif",
+          "Meja sebelah: peta risiko karhutla Kaltim"
+        ],
+        [
+          "c-insap-817.avif",
+          "Ngoding sambil liburan di Balikpapan"
+        ],
+        [
+          "c-insap-891.avif",
+          "Memamerkan aplikasinya di layar besar"
+        ],
+        [
+          "c-insap-864.avif",
+          "Menjelaskan ke pengunjung"
+        ],
+        [
+          "c-insap-895.avif",
+          "Pulang bawa stiker dan cerita"
+        ]
+      ]
+    },
+    {
+      "judul": "Menemani anak belajar",
+      "slug": "les",
+      "label": "Les privat",
+      "isi": "Les privat matematika, fisika, dan membaca. Serius sebentar, ketawanya lama.",
+      "sampul": "c-les-0487t.avif",
+      "fokus": 45,
+      "utama": false,
+      "foto": [
+        [
+          "c-les-0487t.avif",
+          "Membaca satu buku berdua"
+        ],
+        [
+          "c-les-0586.avif",
+          "Buku yang menemani tiap minggu"
+        ],
+        [
+          "c-les-0494t.avif",
+          "Menirukan gambar di buku"
+        ],
+        [
+          "c-les-0250.avif",
+          "Belajar huruf lewat game buatan sendiri"
+        ],
+        [
+          "c-les-0648c.avif",
+          "Siap mulai kelas"
+        ],
+        [
+          "c-les-0395t.avif",
+          "Menghitung pakai jari"
+        ]
+      ]
+    },
+    {
+      "judul": "Kelas, lab, dan workshop",
+      "slug": "kampus",
+      "label": "Kampus dan workshop",
+      "isi": "Jadi asisten praktikum, Google Student Ambassador, dan pemateri pelatihan AI.",
+      "sampul": "g-tangan.avif",
+      "fokus": 50,
+      "utama": false,
+      "foto": [
+        [
+          "g-workshop.avif",
+          "Selesai workshop How to Make Your Idea Real with Google AI"
+        ],
+        [
+          "tentang.avif",
+          "Jadi asisten di lab Informatika"
+        ],
+        [
+          "g-hormat.avif",
+          "Hormat dulu sebelum mulai"
+        ],
+        [
+          "g-rpl.avif",
+          "Praktikum Rekayasa Perangkat Lunak, foto terakhir satu kelas"
+        ],
+        [
+          "g-smpn.avif",
+          "Tim pelatihan NotebookLM di SMPN 11 Samarinda"
+        ],
+        [
+          "g-tangan.avif",
+          "Kelas yang ramai angkat tangan"
+        ],
+        [
+          "g-kelas.avif",
+          "Sesi praktikum di lab komputer"
+        ],
+        [
+          "g-laptop.avif",
+          "Materinya sudah siap di laptop"
+        ],
+        [
+          "g-potret.avif",
+          "Potret saat kegiatan kampus"
+        ],
+        [
+          "g-kampus.avif",
+          "Fakultas Teknik Universitas Mulawarman"
+        ],
+        [
+          "g-kartu.avif",
+          "Kartu Google Student Ambassador"
+        ],
+        [
+          "g-isdb.avif",
+          "Laptop penuh stiker, siap jalan"
+        ]
+      ]
+    },
+    {
+      "judul": "Membawa robot ke IKN",
+      "slug": "ikn",
+      "label": "Robot di IKN",
+      "isi": "Kontes Robot Cerdas 2026, kategori Advanced Wall Follower. Berawal dari lantai lab, sampai ke Ibu Kota Nusantara.",
+      "sampul": "c-ikn-i030.avif",
+      "fokus": 52,
+      "utama": false,
+      "foto": [
+        [
+          "c-ikn-i063b.avif",
+          "Di depan Istana Garuda"
+        ],
+        [
+          "c-ikn-i030.avif",
+          "Berawal dari lantai lab"
+        ],
+        [
+          "c-ikn-k1305.avif",
+          "Robot kecil kami"
+        ],
+        [
+          "g-robot.avif",
+          "Robot Arduino yang sedang dirakit"
+        ],
+        [
+          "c-ikn-i052.avif",
+          "Kawasan kantor kementerian sehabis hujan"
+        ],
+        [
+          "c-ikn-i050.avif",
+          "Jalan di kawasan IKN"
+        ]
+      ]
+    },
+    {
+      "judul": "Orang-orang di sekitarku",
+      "slug": "teman",
+      "label": "Teman",
+      "isi": "Yang mengajak makan, mengerjakan tugas sampai malam, dan menepuk pundak saat aku lelah.",
+      "sampul": "c-teman-9275.avif",
+      "fokus": 42,
+      "utama": false,
+      "foto": [
+        [
+          "c-teman-9275.avif",
+          "Mengerjakan project satu meja"
+        ],
+        [
+          "c-teman-4674.avif",
+          "Makan bersama di lantai"
+        ],
+        [
+          "c-teman-9155.avif",
+          "Mampir ke Gramedia"
+        ],
+        [
+          "c-teman-15122.avif",
+          "Selesai salat bersama"
+        ],
+        [
+          "c-teman-s028.avif",
+          "Saat kodenya belum mau jalan"
+        ],
+        [
+          "c-teman-3397.avif",
+          "Sore di toko buku"
+        ],
+        [
+          "c-teman-12004.avif",
+          "Istirahat di pinggir sawah"
+        ],
+        [
+          "c-teman-s011.avif",
+          "Belajar bareng di kos"
+        ],
+        [
+          "c-teman-9164.avif",
+          "Dua orang, tiga buku"
+        ],
+        [
+          "g-kamar.avif",
+          "Meja kerja di kos"
+        ],
+        [
+          "g-meja.avif",
+          "Semua project dari meja kosku"
+        ]
+      ]
+    }
+  ],
+  "pengalaman": [
+    {
+      "peran": "Pendiri Ofilabs Edu",
+      "keterangan": "Usaha edukasi, 2026"
+    },
+    {
+      "peran": "Pemateri pelatihan AI",
+      "keterangan": "Balikpapan, 2026"
+    },
+    {
+      "peran": "Pemateri Technology Goes to Village",
+      "keterangan": "3 sesi di Desa Sangkima, 2026"
+    },
+    {
+      "peran": "Pelatihan NotebookLM di SMPN 11",
+      "keterangan": "Samarinda, terbit di Jurnal MANTAP 2026"
+    },
+    {
+      "peran": "Google Student Ambassador",
+      "keterangan": "Universitas Mulawarman, 2026"
+    },
+    {
+      "peran": "Asisten praktikum",
+      "keterangan": "Python dan Rekayasa Perangkat Lunak"
+    }
+  ],
+  "sertifikat": [
+    {
+      "nama": "Coding Camp 2026, jalur AI Engineer",
+      "penerbit": "DBS Foundation dan Dicoding",
+      "terbit_pada": "2026-07-21",
+      "berlaku_sampai": null,
+      "tautan_cek": null,
+      "gambar": "c-dbs.avif"
+    },
+    {
+      "nama": "Siswa Tersertifikasi Gemini, jenjang universitas",
+      "penerbit": "Google for Education",
+      "terbit_pada": "2026-05-01",
+      "berlaku_sampai": null,
+      "tautan_cek": "https://edu.google.accredible.com/e603894b-b233-4f95-b00b-be27e4e4db09",
+      "gambar": null
+    },
+    {
+      "nama": "Membangun Proyek Deep Learning Tingkat Mahir",
+      "penerbit": "Dicoding",
+      "terbit_pada": "2026-06-01",
+      "berlaku_sampai": null,
+      "tautan_cek": "https://www.dicoding.com/certificates/RVZK0Q4EOZD5",
+      "gambar": "c-mahir.avif"
+    },
+    {
+      "nama": "Certified Developer, Generative AI",
+      "penerbit": "Alibaba Cloud",
+      "terbit_pada": "2025-01-06",
+      "berlaku_sampai": "2027-01-06",
+      "tautan_cek": null,
+      "gambar": "c-alibaba.avif"
+    },
+    {
+      "nama": "Belajar Fundamental Deep Learning",
+      "penerbit": "Dicoding",
+      "terbit_pada": "2026-05-01",
+      "berlaku_sampai": null,
+      "tautan_cek": "https://www.dicoding.com/certificates/JMZVOO16JXN9",
+      "gambar": null
+    },
+    {
+      "nama": "Belajar Machine Learning untuk Pemula",
+      "penerbit": "Dicoding",
+      "terbit_pada": "2026-04-01",
+      "berlaku_sampai": null,
+      "tautan_cek": "https://www.dicoding.com/certificates/4EXG1Q57DPRL",
+      "gambar": null
+    }
+  ]
+}

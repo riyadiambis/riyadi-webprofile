@@ -67,16 +67,15 @@ class RendererKonten
             $penuh = $pathTersimpan ? TurunanGambar::urlDari($pathTersimpan)['penuh'] : $src;
             $alt = $img->getAttribute('alt');
 
-            $img->setAttribute('class', 'block w-full h-auto');
+            $img->setAttribute('src', $pathTersimpan ? TurunanGambar::urlDari($pathTersimpan)['sedang'] : $src);
             $img->setAttribute('loading', 'lazy');
 
             $tombol = $dom->createElement('button');
             $tombol->setAttribute('type', 'button');
-            $tombol->setAttribute('class', 'block w-full cursor-zoom-in overflow-hidden rounded-kartu border-tegas border-ink shadow-offset tekan my-6');
-            $tombol->setAttribute('data-lightbox-trigger', '');
-            $tombol->setAttribute('data-src', $penuh);
-            $tombol->setAttribute('data-alt', $alt);
-            $tombol->setAttribute('aria-label', 'Perbesar gambar');
+            $tombol->setAttribute('class', 'foto');
+            $tombol->setAttribute('data-perbesar', $penuh);
+            $tombol->setAttribute('data-keterangan', $alt);
+            $tombol->setAttribute('aria-label', $alt === '' ? 'Perbesar gambar' : "Perbesar: {$alt}");
 
             $img->parentNode->replaceChild($tombol, $img);
             $tombol->appendChild($img);
@@ -106,7 +105,7 @@ class RendererKonten
             }
 
             $bungkus = $dom->createElement('div');
-            $bungkus->setAttribute('class', 'not-prose aspect-video overflow-hidden rounded-kartu border-tegas border-ink my-6');
+            $bungkus->setAttribute('class', 'video');
 
             $iframe = $dom->createElement('iframe');
             $iframe->setAttribute('src', "https://www.youtube-nocookie.com/embed/{$id}");
@@ -114,8 +113,6 @@ class RendererKonten
             $iframe->setAttribute('loading', 'lazy');
             $iframe->setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
             $iframe->setAttribute('allowfullscreen', 'allowfullscreen');
-            $iframe->setAttribute('frameborder', '0');
-            $iframe->setAttribute('class', 'h-full w-full');
 
             $bungkus->appendChild($iframe);
             $div->parentNode->replaceChild($bungkus, $div);

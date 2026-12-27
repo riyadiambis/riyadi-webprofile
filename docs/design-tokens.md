@@ -1,47 +1,12 @@
 # Design Tokens
 
-Turunan gaya "Buku Tulis" milik pemilik, disesuaikan agar terbaca dewasa dan profesional. Seluruh nilai di bawah ini adalah satu-satunya sumber kebenaran visual. Daftarkan ke `resources/css/app.css` di dalam blok `@theme`, jangan tulis ulang di Blade. Tailwind v4 memakai konfigurasi berbasis CSS, bukan `tailwind.config.js`.
+Tampilan "malam ke pagi" (22 Des 2026), menggantikan gaya buku tulis yang sudah dihapus. Seluruh nilainya hidup di blok `@theme` dalam `resources/css/app.css`. Berkas itu yang jadi acuan, jangan menulis hex langsung di Blade.
 
-## Warna
-
-| Nama token | Nilai | Pemakaian |
-|---|---|---|
-| paper | #FDFCF8 | latar halaman |
-| grid | #E9E5DC | garis kertas, sangat tipis |
-| ink | #1C2B3A | teks utama, border, judul |
-| ink-soft | #5C6B7A | teks sekunder, label |
-| card | #FFFFFF | latar kartu |
-| line | #C9C2B4 | warna bayangan offset |
-| accent | #F2C744 | aksen stabilo dan tombol utama, dipakai irit |
-| accent-alt | #2F7D6E | aksen kedua, tautan aktif dan badge |
-| danger | #C0483A | pesan galat |
-
-## Tipografi
-
-- Judul dan angka: Fraunces, bobot 500 sampai 700.
-- Teks isi dan antarmuka: Nunito Sans, bobot 400 sampai 700.
-- Label bagian: huruf besar, jarak huruf 1,2px, ukuran 13px, warna ink-soft.
-- Kolom baca artikel dibatasi sekitar 70 karakter.
-
-## Bentuk dan bayangan
-
-- Border 1,5px solid ink pada kartu dan tombol.
-- Radius 10px sampai 12px.
-- Bayangan offset solid tanpa blur: `3px 3px 0 var(--line)`.
-- Interaksi tekan: elemen bergeser ke arah bayangan dan bayangan mengecil.
-
-## Latar
-
-Dua repeating-linear-gradient bersilangan warna grid, ukuran 32px, opasitas rendah. Kesan yang dituju adalah tekstur kertas, bukan buku kotak-kotak yang mencolok.
-
-## Tata letak
-
-- Lebar konten maksimal 1100px, desktop-first, wajib rapi di layar HP.
-- Jarak antar bagian besar: 96px di desktop, 56px di mobile.
-- Aksen stabilo hanya untuk satu sampai dua kata per halaman, dengan `linear-gradient(transparent 58%, var(--accent) 58%)`.
-
-## Yang harus dihindari
-
-- Bayangan lembut berblur.
-- Lebih dari dua warna aksen dalam satu halaman.
-- Font bulat kekanak-kanakan seperti Baloo 2. Gaya versi ini sengaja lebih tenang.
+## Aturan
+- Halaman dimulai dari malam (hero ungu gelap) dan berakhir pagi (kaki biru langit). Pita merah menyambung bagiannya.
+- Judul besar: Dela Gothic One. Selebihnya: Plus Jakarta Sans.
+- Ukuran huruf memakai rem. Paling kecil 14px, isi 16px. Jangan memakai `zoom` atau ukuran huruf yang murni vw, karena membuat zoom browser tidak berfungsi.
+- Tombol dan tautan yang berdiri sendiri minimal 44px.
+- Satu susunan untuk semua layar. Titik ubahnya 640px (tablet), 768px (menu lengkap), 1024px (laptop), 1280px (pita di sisi kiri).
+- Warna kartu project dipilih dari daftar `Project::WARNA`. Warna gelap wajib didaftarkan juga di `WARNA_GELAP` supaya teksnya jadi putih.
+- Gerak berhenti saat pengunjung memilih "kurangi gerakan" dan saat bagiannya tidak terlihat.

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Posts\Schemas;
 
 use App\Filament\RichBlocks\BlokYoutube;
+use App\Models\Post;
 use App\Services\PipelineGambar;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -55,6 +56,11 @@ class PostForm
                             ->maxLength(255)
                             ->unique(ignoreRecord: true)
                             ->helperText('Terisi otomatis dari judul, tapi bisa diedit manual.'),
+                        TextInput::make('topik')
+                            ->required()
+                            ->maxLength(30)
+                            ->datalist(fn () => Post::whereNotNull('topik')->distinct()->pluck('topik'))
+                            ->helperText('Jadi tombol saringan di halaman Journal.'),
                         Textarea::make('ringkasan')
                             ->required()
                             ->rows(2)
@@ -96,7 +102,7 @@ class PostForm
                 Grid::make(2)
                     ->schema([
                         Section::make('Tautan project')
-                            ->description('Opsional. Tombol muncul di posisi paling atas tulisan kalau diisi.')
+                            ->description('Opsional. Tombol muncul di akhir tulisan kalau diisi.')
                             ->schema([
                                 TextInput::make('tautan_project')
                                     ->label('URL')
@@ -123,6 +129,7 @@ class PostForm
                                 DateTimePicker::make('terbit_pada')
                                     ->label('Tanggal terbit')
                                     ->native(false)
+                                    ->helperText('Kosong berarti sekarang. Tanggal ke depan berarti dijadwalkan.')
                                     ->visible(fn (Get $get) => $get('status') === 'terbit'),
                             ])
                             ->columns(1),

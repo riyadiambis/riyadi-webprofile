@@ -2,8 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Berurutan;
+use App\Models\Concerns\MembersihkanGambar;
 use App\Services\TurunanGambar;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Foto galeri.
@@ -15,18 +19,54 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Photo extends Model
 {
+    use Berurutan, MembersihkanGambar;
+
     protected $fillable = [
         'gambar',
         'caption',
         'diambil_pada',
         'urutan',
+        'story_id',
+        'tampil',
+        'lebar',
+        'tinggi',
     ];
 
     protected function casts(): array
     {
         return [
             'diambil_pada' => 'date',
+            'tampil' => 'boolean',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // Ukuran asli dicatat supaya halaman bisa menyediakan tempat yang
+        // pas sebelum fotonya selesai dimuat (tata letak tidak melompat).
+        static::creating(function (self $photo): void {
+            $berkas = Storage::disk(config('media.disk'))->path("{$photo->gambar}/thumb.webp");
+
+            if (blank($photo->lebar) && is_file($berkas) && $ukuran = getimagesize($berkas)) {
+                [$photo->lebar, $photo->tinggi] = $ukuran;
+            }
+        });
+    }
+
+    protected function kolomGambar(): array
+    {
+        return ['gambar'];
+    }
+
+    public function story(): BelongsTo
+    {
+        return $this->belongsTo(Story::class);
+    }
+
+    /** Perbandingan lebar dan tinggi, 1 kalau ukurannya belum tercatat. */
+    public function rasio(): float
+    {
+        return $this->lebar && $this->tinggi ? round($this->lebar / $this->tinggi, 3) : 1.0;
     }
 
     /**

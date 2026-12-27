@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\MembersihkanGambar;
 use App\Services\TurunanGambar;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,9 +21,12 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Profile extends Model
 {
+    use MembersihkanGambar;
+
     protected $fillable = [
         'foto',
         'email',
+        'whatsapp',
         'linkedin',
         'github',
         'tiktok',
@@ -40,6 +44,25 @@ class Profile extends Model
         return static::firstOrCreate([]);
     }
 
+    protected function kolomGambar(): array
+    {
+        return ['foto'];
+    }
+
+    /** Email dengan subjek siap pakai, null kalau emailnya kosong. */
+    public function tautanEmail(string $subjek = 'Diskusi project'): ?string
+    {
+        return filled($this->email) ? 'mailto:'.$this->email.'?subject='.rawurlencode($subjek) : null;
+    }
+
+    /** Nomor lokal 08xx diubah ke format wa.me. Null kalau kosong. */
+    public function tautanWhatsapp(string $pesan = 'Halo Riyadi, aku mau diskusi soal project.'): ?string
+    {
+        $nomor = preg_replace(['/\D+/', '/^0/'], ['', '62'], (string) $this->whatsapp);
+
+        return $nomor !== '' ? "https://wa.me/{$nomor}?text=".rawurlencode($pesan) : null;
+    }
+
     /**
      * Tautan sosial yang benar-benar terisi, berurutan sesuai tampilan
      * di beranda. Tautan kosong tidak ikut — beranda merender tombol
@@ -51,7 +74,6 @@ class Profile extends Model
     public function tautanSosial(): array
     {
         $daftar = [
-            ['label' => 'Email', 'url' => filled($this->email) ? 'mailto:'.$this->email : null],
             ['label' => 'LinkedIn', 'url' => $this->linkedin],
             ['label' => 'GitHub', 'url' => $this->github],
             ['label' => 'TikTok', 'url' => $this->tiktok],

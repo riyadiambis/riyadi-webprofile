@@ -1,8 +1,6 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Tulisan bertanggal ke depan ikut terbit sendiri saat waktunya tiba.
+Schedule::command('situs:terbitkan --jika-terjadwal')->hourly()->withoutOverlapping();

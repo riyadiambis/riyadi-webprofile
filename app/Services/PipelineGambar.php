@@ -24,9 +24,8 @@ use Throwable;
  *
  * Memakai GD bawaan PHP, bukan pustaka pihak ketiga — GD di lingkungan
  * ini sudah mendukung WebP. Turunan yang lebih kecil dari targetnya
- * tidak diperbesar. Ekstensi exif tidak aktif di lingkungan
- * pengembangan, jadi orientasi foto dari kamera HP tidak dikoreksi
- * otomatis di fase ini.
+ * tidak diperbesar. Orientasi foto dari kamera HP ditegakkan lebih dulu
+ * kalau ekstensi exif aktif (di server selalu aktif, lihat 06-deploy.md).
  *
  * JAMINAN: kalau proses() mengembalikan path, ketiga berkasnya SUDAH ADA
  * dan berisi di disk. Setiap kegagalan penulisan melempar
@@ -51,13 +50,21 @@ class PipelineGambar
         }
 
         $isi = file_get_contents($berkas->getRealPath());
+        $ukuran = @getimagesizefromstring($isi);
+
+        // Berkas kecil bisa berisi gambar raksasa yang menghabiskan memori
+        // begitu dibuka, jadi jumlah pikselnya dibatasi sebelum GD bekerja.
+        if ($ukuran && $ukuran[0] * $ukuran[1] > config('media.batas_piksel')) {
+            throw new RuntimeException('Ukuran gambar terlalu besar. Kecilkan dulu sebelum diunggah.');
+        }
+
         $sumber = @imagecreatefromstring($isi);
 
         if ($sumber === false) {
             throw new RuntimeException('Berkas bukan gambar yang bisa dibaca.');
         }
 
-        $sumber = $this->pastikanTrueColor($sumber);
+        $sumber = $this->tegakkan($this->pastikanTrueColor($sumber), $berkas->getRealPath(), $ukuran[2] ?? null);
         $direktoriDasar = $direktori ?? config('media.direktori');
         $direktori = $direktoriDasar.'/'.(string) Str::uuid();
         $disk = Storage::disk(config('media.disk'));
@@ -140,6 +147,27 @@ class PipelineGambar
                 .'tidak ada atau kosong di disk. Periksa ruang kosong disk.'
             );
         }
+    }
+
+    /**
+     * Kamera HP menyimpan foto miring dan menitipkan arahnya di EXIF.
+     * GD mengabaikan titipan itu, jadi diputar di sini.
+     */
+    private function tegakkan(GdImage $gambar, string $lokasi, ?int $jenis): GdImage
+    {
+        if ($jenis !== IMAGETYPE_JPEG || ! function_exists('exif_read_data')) {
+            return $gambar;
+        }
+
+        $arah = (int) (@exif_read_data($lokasi)['Orientation'] ?? 1);
+
+        if (in_array($arah, [2, 4, 5, 7], true)) {
+            imageflip($gambar, $arah === 4 ? IMG_FLIP_VERTICAL : IMG_FLIP_HORIZONTAL);
+        }
+
+        $sudut = [3 => 180, 5 => 90, 6 => -90, 7 => -90, 8 => 90][$arah] ?? 0;
+
+        return $sudut === 0 ? $gambar : imagerotate($gambar, $sudut, 0);
     }
 
     private function pastikanTrueColor(GdImage $gambar): GdImage

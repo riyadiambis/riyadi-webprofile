@@ -29,13 +29,13 @@ Kalau kode dan dokumen berbeda, dokumen yang benar. Kalau dokumen sendiri yang k
 ## Lingkungan kerja
 
 - Pengembangan dilakukan di laptop Windows lewat VS Code. Seluruh perintah `artisan`, `composer`, dan `npm` dijalankan di sana.
-- PHP 8.3 atau lebih baru. Node 20 atau lebih baru.
+- PHP 8.4 atau lebih baru. Node 20 atau lebih baru.
 - Home server hanya dipakai untuk deploy, dan baru tersentuh mulai Fase 6. Sebelum fase itu, jangan mengusulkan perintah yang harus dijalankan di server.
 - Rincian penyiapan ada di `README.md`.
 
 ## Stack
 
-Laravel versi terbaru, Filament, SQLite, Tailwind CSS, Caddy, Cloudflare Tunnel.
+Laravel versi terbaru, Filament, SQLite, Tailwind CSS, Caddy. Web publik diekspor statis ke GitHub Pages (docs/fitur/09-terbitkan.md).
 
 - Database SQLite satu berkas. Jangan mengusulkan MySQL atau PostgreSQL.
 - Halaman publik dirender di server dengan Blade. Bukan SPA.

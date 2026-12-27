@@ -9,10 +9,6 @@ class ProjectController extends Controller
 {
     public function index(): View
     {
-        $projects = Project::with('post')
-            ->orderBy('urutan')
-            ->get();
-
-        return view('project', ['projects' => $projects]);
+        return view('project', ['projects' => Project::with('post')->tampil()->get()->groupBy('kategori')]);
     }
 }
