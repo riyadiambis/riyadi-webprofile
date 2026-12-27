@@ -89,7 +89,7 @@ class EksporSitus
 
         // GitHub Pages menyajikan folder dengan garis miring di belakang.
         // Ditulis sekalian supaya pengunjung tidak kena alihan tiap klik.
-        $pola = '#(='."[\"'])(".preg_quote(config('situs.url_publik'), '#').'/(?:project|journal|galeri|layanan)(?:/[\w-]+)?)(?=["\'\#])#';
+        $pola = '#(='."[\"'])(".preg_quote(config('situs.url_publik'), '#').'(?:/(?:project|journal|galeri|layanan)(?:/[\w-]+)?)?)(?=["\'\#])#';
 
         return array_map(fn (View $view): string => preg_replace($pola, '$1$2/', $view->render()), $halaman);
     }
