@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://riyadiambis.github.io/riyadi-webprofile/sitemap.xml
